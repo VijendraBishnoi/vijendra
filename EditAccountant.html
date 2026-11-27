@@ -1,0 +1,354 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+.ea-page {
+    min-height: 75vh;
+    padding: 35px 18px;
+    background: #f2f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.ea-container {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(16, 39, 71, 0.12);
+}
+
+/* Left Panel */
+.ea-left {
+    background: linear-gradient(145deg, #102747, #174b65);
+    color: #ffffff;
+    padding: 42px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ea-logo {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 212, 191, 0.15);
+    border: 1px solid rgba(94, 234, 212, 0.5);
+    border-radius: 18px;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.ea-left h2 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 15px;
+}
+
+.ea-left p {
+    color: #d4e4ef;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.ea-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+    color: #e7f5f8;
+    font-size: 14px;
+}
+
+.ea-check {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #14b8a6;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Right Panel */
+.ea-right {
+    padding: 38px 35px;
+}
+
+.ea-heading {
+    margin-bottom: 25px;
+}
+
+.ea-heading span {
+    color: #0d9488;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ea-heading h1 {
+    color: #102747;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 9px 0;
+}
+
+.ea-heading p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Form */
+.ea-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.ea-field label {
+    display: block;
+    color: #263b53;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.ea-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #d9e2ec;
+    border-radius: 8px;
+    background: #f9fbfd;
+    color: #102747;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.ea-field input:focus {
+    border-color: #0d9488;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.ea-save {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #0d9488, #0f766e);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.ea-save:hover {
+    background: #102747;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(16, 39, 71, 0.17);
+}
+
+/* Message */
+.ea-message {
+    max-width: 950px;
+    margin: 18px auto 0;
+    padding: 14px 18px;
+    border-left: 4px solid #0d9488;
+    border-radius: 7px;
+    background: #e5f7f4;
+    color: #115e59;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .ea-page {
+        padding: 20px 12px;
+    }
+
+    .ea-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ea-left {
+        padding: 28px 24px;
+    }
+
+    .ea-logo {
+        width: 58px;
+        height: 58px;
+        font-size: 29px;
+        margin-bottom: 17px;
+    }
+
+    .ea-left h2 {
+        font-size: 25px;
+    }
+
+    .ea-left p {
+        margin-bottom: 10px;
+    }
+
+    .ea-feature {
+        margin: 10px 0;
+    }
+
+    .ea-right {
+        padding: 28px 22px;
+    }
+
+    .ea-heading h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ea-left {
+        padding: 25px 19px;
+    }
+
+    .ea-right {
+        padding: 24px 17px;
+    }
+}
+</style>
+
+<div class="ea-page">
+
+    <div class="ea-container">
+
+        <!-- Left Information Panel -->
+        <div class="ea-left">
+
+            <div class="ea-logo">🧑‍💼</div>
+
+            <h2>Update<br>Accountant Details</h2>
+
+            <p>
+                Keep accountant information accurate and up to date.
+                Edit the required details and save your changes.
+            </p>
+
+            <div class="ea-feature">
+                <span class="ea-check">✓</span>
+                <span>Update personal information</span>
+            </div>
+
+            <div class="ea-feature">
+                <span class="ea-check">✓</span>
+                <span>Maintain contact details</span>
+            </div>
+
+            <div class="ea-feature">
+                <span class="ea-check">✓</span>
+                <span>Save changes securely</span>
+            </div>
+
+        </div>
+
+        <!-- Right Edit Form -->
+        <div class="ea-right">
+
+            <div class="ea-heading">
+                <span>Accountant Management</span>
+                <h1>Edit Accountant</h1>
+                <p>Modify the details below and save your changes.</p>
+            </div>
+
+            {% if record %}
+
+            <form method="post"
+                  action="edit_accountant1"
+                  class="ea-form">
+
+                <div class="ea-field">
+                    <label for="txt1">Full Name</label>
+                    <input value="{{ record[0] }}"
+                           type="text"
+                           name="T1"
+                           id="txt1"
+                           placeholder="Enter full name"
+                           required>
+                </div>
+
+                <div class="ea-field">
+                    <label for="txt2">Address</label>
+                    <input value="{{ record[1] }}"
+                           type="text"
+                           name="T2"
+                           id="txt2"
+                           placeholder="Enter address"
+                           required>
+                </div>
+
+                <div class="ea-field">
+                    <label for="txt3">Contact Number</label>
+                    <input value="{{ record[2] }}"
+                           type="tel"
+                           name="T3"
+                           id="txt3"
+                           placeholder="Enter contact number"
+                           inputmode="numeric"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           title="Enter a 10-digit contact number"
+                           required>
+                </div>
+
+                <div class="ea-field">
+                    <label for="txt4">Joining Date</label>
+                    <input value="{{ record[3] }}"
+                           type="text"
+                           name="T4"
+                           id="txt4"
+                           placeholder="Enter joining date"
+                           required>
+                </div>
+
+                <div class="ea-field">
+                    <label for="txt5">Email Address</label>
+                    <input value="{{ record[4] }}"
+                           type="email"
+                           name="T5"
+                           id="txt5"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <button type="submit" class="ea-save">
+                    ✓ &nbsp; Save Changes
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% if msg %}
+        <div class="ea-message">
+            {{ msg }}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,461 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .ec-page {
+        min-height: 78vh;
+        padding: 40px 20px;
+        background: #f3f6fb;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ec-layout {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 0.78fr 1.22fr;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(20, 39, 70, 0.10);
+    }
+
+    /* Left information panel */
+    .ec-sidebar {
+        padding: 42px 34px;
+        color: #fff;
+        background: linear-gradient(150deg, #102747, #176b78);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ec-sidebar::after {
+        content: "✎";
+        position: absolute;
+        right: 5px;
+        bottom: 35px;
+        font-size: 190px;
+        line-height: 1;
+        color: rgba(255,255,255,0.055);
+        font-weight: 800;
+        pointer-events: none;
+    }
+
+    .ec-brand {
+        color: #a9e8e2;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        margin-bottom: 48px;
+    }
+
+    .ec-sidebar h2 {
+        font-size: clamp(28px, 3vw, 38px);
+        line-height: 1.3;
+        margin: 0 0 18px;
+        font-weight: 750;
+    }
+
+    .ec-sidebar p {
+        color: #d6e7ef;
+        font-size: 15px;
+        line-height: 1.85;
+        margin: 0;
+    }
+
+    .ec-sidebar-list {
+        position: relative;
+        z-index: 1;
+        margin-top: 32px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ec-sidebar-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 15px 0;
+        color: #e1f0f4;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .ec-sidebar-list span {
+        color: #8fe1d4;
+        font-weight: 800;
+    }
+
+    .ec-sidebar-footer {
+        position: relative;
+        z-index: 1;
+        padding-top: 20px;
+        margin-top: 40px;
+        border-top: 1px solid rgba(255,255,255,0.22);
+        color: #c5e3e8;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    /* Right form section */
+    .ec-content {
+        padding: 42px 40px;
+    }
+
+    .ec-eyebrow {
+        color: #128477;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .ec-content h1 {
+        color: #172b49;
+        font-size: clamp(27px, 3vw, 35px);
+        margin: 0 0 10px;
+        font-weight: 750;
+    }
+
+    .ec-subtitle {
+        color: #7b879a;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0 0 28px;
+    }
+
+    .ec-form {
+        width: 100%;
+        margin: 0;
+    }
+
+    .ec-field {
+        margin-bottom: 19px;
+    }
+
+    .ec-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #34445e;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .ec-field input {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 46px;
+        padding: 12px 14px;
+        border: 1px solid #dce3ec;
+        border-radius: 8px;
+        outline: none;
+        color: #263650;
+        background: #fff;
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ec-field input:focus {
+        border-color: #168d8b;
+        box-shadow: 0 0 0 3px rgba(22,141,139,0.10);
+    }
+
+    .ec-field input[readonly] {
+        background: #f1f5f9;
+        color: #68768a;
+        cursor: not-allowed;
+    }
+
+    .ec-field input::placeholder {
+        color: #a1aaba;
+    }
+
+    .ec-save-btn {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 6px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: white;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 750;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .ec-save-btn:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+    }
+
+    .ec-save-btn span {
+        font-size: 20px;
+        transition: transform 0.2s;
+    }
+
+    .ec-save-btn:hover span {
+        transform: translateX(4px);
+    }
+
+    .ec-note {
+        color: #8993a4;
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: center;
+        margin: 17px 0 0;
+    }
+
+    /* Result message */
+    .ec-result {
+        min-height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .ec-result-icon {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: #e3f7ed;
+        color: #168654;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+
+    .ec-result h2 {
+        color: #172b49;
+        font-size: 29px;
+        margin: 0 0 14px;
+    }
+
+    .ec-result p {
+        color: #68758a;
+        font-size: 15px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 750px) {
+        .ec-page {
+            min-height: auto;
+            padding: 20px 12px;
+        }
+
+        .ec-layout {
+            grid-template-columns: 1fr;
+            border-radius: 14px;
+        }
+
+        .ec-sidebar {
+            padding: 28px 24px;
+        }
+
+        .ec-brand {
+            margin-bottom: 25px;
+        }
+
+        .ec-sidebar h2 {
+            font-size: 29px;
+        }
+
+        .ec-sidebar-list {
+            margin-top: 20px;
+        }
+
+        .ec-sidebar-footer {
+            margin-top: 28px;
+        }
+
+        .ec-content {
+            padding: 30px 23px;
+        }
+
+        .ec-content h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<div class="ec-page">
+    <div class="ec-layout">
+
+        <!-- Left Information Panel -->
+        <section class="ec-sidebar">
+
+            <div>
+                <div class="ec-brand">BRIGHT FUTURE</div>
+
+                <h2>Update Course.<br>Move Forward.</h2>
+
+                <p>
+                    Keep your student's course information accurate
+                    and up to date. Review the details before saving
+                    your changes.
+                </p>
+
+                <ul class="ec-sidebar-list">
+                    <li>
+                        <span>✓</span>
+                        Update course information
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        Review fee and duration
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        Save the latest details
+                    </li>
+                </ul>
+            </div>
+
+            <div class="ec-sidebar-footer">
+                STUDENT MANAGEMENT SYSTEM
+            </div>
+
+        </section>
+
+        <!-- Right Form Panel -->
+        <section class="ec-content">
+
+            {% if record %}
+
+                <div class="ec-eyebrow">Course Management</div>
+
+                <h1>Edit and Save</h1>
+
+                <p class="ec-subtitle">
+                    Update the fields below and save the revised
+                    course assignment details.
+                </p>
+
+                <form method="post"
+                      action="edit_course_admin1"
+                      class="ec-form">
+
+                    <input
+                        type="hidden"
+                        name="cid"
+                        value="{{ record[0] }}"
+                    />
+
+                    <div class="ec-field">
+                        <label for="txt1">Student Email</label>
+                        <input
+                            readonly
+                            value="{{ record[1] }}"
+                            type="text"
+                            name="T1"
+                            id="txt1"
+                        />
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="txt2">Course</label>
+                        <input
+                            readonly value="{{ record[2] }}"
+                            type="text"
+                            name="T2"
+                            id="txt2"
+                            required
+                        />
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="txt3">Fee (₹)</label>
+                        <input
+                            value="{{ record[3] }}"
+                            type="number"
+                            name="T3"
+                            id="txt3"
+                            min="0"
+                            step="100"
+                            required
+                        />
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="txt4">Duration</label>
+                        <input
+                            value="{{ record[4] }}"
+                            type="text"
+                            name="T4"
+                            id="txt4"
+                            required
+                        />
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="txt5">Joining Date</label>
+                        <input
+                            value="{{ record[5] }}"
+                            type="text"
+                            name="T5"
+                            id="txt5"
+                            required
+                        />
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="txt6">Remark</label>
+                        <input
+                            value="{{ record[6] }}"
+                            type="text"
+                            name="T6"
+                            id="txt6"
+                            placeholder="Enter remark (optional)"
+                        />
+                    </div>
+
+                    <button type="submit" class="ec-save-btn">
+                        Save Changes
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p class="ec-note">
+                        Please verify the information before saving.
+                    </p>
+
+                </form>
+
+            {% elif msg %}
+
+                <div class="ec-result">
+                    <div class="ec-result-icon">✓</div>
+
+                    <div class="ec-eyebrow">Update Status</div>
+
+                    <h2>Edit and Save</h2>
+
+                    <p>{{ msg }}</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

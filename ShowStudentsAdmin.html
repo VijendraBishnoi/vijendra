@@ -1,0 +1,590 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+/* ===================================
+   BRIGHT FUTURE - STUDENTS DIRECTORY
+=================================== */
+
+.bf-students-page {
+    --navy: #0b2545;
+    --blue: #2459c7;
+    --royal: #2f6fed;
+    --lavender: #eef2ff;
+    --text: #17243b;
+    --muted: #7b879b;
+
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.bf-students-page *,
+.bf-students-page *::before,
+.bf-students-page *::after {
+    box-sizing: border-box;
+}
+
+/* Header */
+.bf-students-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.bf-students-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bf-students-logo {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0b2545, #2459c7);
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 8px 20px rgba(36,89,199,.2);
+}
+
+.bf-students-brand h2 {
+    margin: 0 0 5px;
+    color: #0b2545;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.bf-students-brand p {
+    margin: 0;
+    color: #7b879b;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.bf-students-badge {
+    padding: 10px 15px;
+    border: 1px solid #dbe4ff;
+    border-radius: 30px;
+    background: white;
+    color: #2459c7;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Page introduction */
+.bf-students-intro {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 27px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #0b2545, #2459c7);
+    color: white;
+}
+
+.bf-students-intro::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 35px;
+    top: -100px;
+    border: 28px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bf-students-intro-content {
+    position: relative;
+    z-index: 1;
+}
+
+.bf-students-intro h1 {
+    margin: 0 0 10px;
+    color: white !important;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.bf-students-intro p {
+    max-width: 520px;
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.bf-students-intro-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    height: 90px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    font-size: 46px;
+}
+
+/* Section heading */
+.bf-students-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.bf-students-section-heading h2 {
+    margin: 0;
+    color: #0b2545;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.bf-students-section-heading p {
+    margin: 6px 0 0;
+    color: #7b879b;
+    font-size: 12px;
+}
+
+.bf-students-section-tag {
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #e0e9ff;
+    color: #2459c7;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Cards grid */
+.bf-students-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Student card */
+.bf-student-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e1e8f5;
+    border-radius: 19px;
+    background: white;
+    box-shadow: 0 7px 22px rgba(11,37,69,.045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.bf-student-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0b2545, #2f6fed);
+}
+
+.bf-student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(11,37,69,.10);
+}
+
+.bf-student-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 21px;
+}
+
+.bf-student-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border: 1px solid #dbe4ff;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eef2ff, #e0e9ff);
+    font-size: 31px;
+}
+
+.bf-student-heading {
+    min-width: 0;
+}
+
+.bf-student-heading small {
+    display: block;
+    margin-bottom: 6px;
+    color: #7b879b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.bf-student-heading h3 {
+    margin: 0;
+    color: #0b2545;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* Student details */
+.bf-student-details {
+    margin-bottom: 21px;
+    padding: 15px;
+    border: 1px solid #edf0f7;
+    border-radius: 12px;
+    background: #f9fbff;
+}
+
+.bf-student-detail-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #8490a4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.bf-student-roll {
+    color: #2459c7;
+    font-size: 15px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* View button */
+.bf-student-view-form {
+    margin: 0;
+}
+
+.bf-student-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 16px;
+    border: 1px solid #2459c7;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #0b2545, #2459c7);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.bf-student-view-btn:hover {
+    background: linear-gradient(110deg, #2459c7, #2f6fed);
+    box-shadow: 0 7px 17px rgba(36,89,199,.2);
+    transform: translateY(-2px);
+}
+
+/* Empty state */
+.bf-students-empty {
+    padding: 45px 20px;
+    border: 1px dashed #c8d5ef;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+}
+
+.bf-students-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 18px;
+    border-radius: 25px;
+    background: #eef2ff;
+    font-size: 39px;
+}
+
+.bf-students-empty h2 {
+    margin: 0 0 10px;
+    color: #0b2545;
+    font-size: 22px;
+}
+
+.bf-students-empty p {
+    margin: 0;
+    color: #7b879b;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+.bf-students-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 27px;
+    padding-top: 19px;
+    border-top: 1px solid #dfe6f4;
+    color: #7b879b;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .bf-students-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .bf-students-page {
+        margin: 12px auto;
+        padding: 14px;
+        border-radius: 17px;
+    }
+
+    .bf-students-logo {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        font-size: 23px;
+    }
+
+    .bf-students-brand h2 {
+        font-size: 18px;
+    }
+
+    .bf-students-brand p {
+        font-size: 9px;
+        letter-spacing: .7px;
+    }
+
+    .bf-students-badge {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .bf-students-intro {
+        padding: 23px 19px;
+        border-radius: 16px;
+    }
+
+    .bf-students-intro h1 {
+        font-size: 24px;
+    }
+
+    .bf-students-intro p {
+        font-size: 12px;
+    }
+
+    .bf-students-intro-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 17px;
+        font-size: 30px;
+    }
+
+    .bf-students-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .bf-student-card {
+        padding: 20px;
+    }
+
+    .bf-students-section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-student-card,
+    .bf-student-view-btn {
+        transition: none;
+    }
+}
+</style>
+
+<div class="bf-students-page">
+
+    <!-- Institute Header -->
+    <div class="bf-students-header">
+
+        <div class="bf-students-brand">
+            <div class="bf-students-logo">🎓</div>
+
+            <div>
+                <h2>Bright Future</h2>
+                <p>TEACHING INSTITUTE</p>
+            </div>
+        </div>
+
+        <div class="bf-students-badge">
+            👨‍💼 ADMIN DASHBOARD
+        </div>
+
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="bf-students-intro">
+
+        <div class="bf-students-intro-content">
+            <h1>Student Directory</h1>
+
+            <p>
+                Manage and explore student information in one place.
+                Select a student to view their complete profile
+                through the institute's administration portal.
+            </p>
+        </div>
+
+        <div class="bf-students-intro-icon">📚</div>
+
+    </div>
+
+    <!-- Student List -->
+    {% if record %}
+
+        <div class="bf-students-section-heading">
+
+            <div>
+                <h2>Our Students</h2>
+                <p>Student records available in the institute</p>
+            </div>
+
+            <div class="bf-students-section-tag">
+                ✦ STUDENT RECORDS
+            </div>
+
+        </div>
+
+        <div class="bf-students-grid">
+
+            {% for d in record %}
+
+                <article class="bf-student-card">
+
+                    <div class="bf-student-card-top">
+
+                        <div class="bf-student-avatar">👨‍🎓</div>
+
+                        <div class="bf-student-heading">
+                            <small>Student Name</small>
+                            <h3>{{ d[0] }}</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="bf-student-details">
+
+                        <span class="bf-student-detail-label">
+                            Roll Number
+                        </span>
+
+                        <div class="bf-student-roll">
+                            {{ d[1] }}
+                        </div>
+
+                    </div>
+
+                    <form
+                        method="post"
+                        action="view_student_admin"
+                        class="bf-student-view-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="H1"
+                            value="{{ d[5] }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="bf-student-view-btn"
+                        >
+                            👁 View Student Profile
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% elif msg %}
+
+        <div class="bf-students-empty">
+
+            <div class="bf-students-empty-icon">📂</div>
+
+            <h2>No Student Records Found</h2>
+
+            <p>{{ msg }}</p>
+
+        </div>
+
+    {% else %}
+
+        <div class="bf-students-empty">
+
+            <div class="bf-students-empty-icon">🎓</div>
+
+            <h2>No Students Available</h2>
+
+            <p>
+                Student records are not available right now.
+                Please check again later.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Footer -->
+    <div class="bf-students-footer">
+        <span>🔐</span>
+        <span>
+            Bright Future Teaching Institute · Student information
+            should be accessed only by authorized administrators.
+        </span>
+    </div>
+
+</div>
+
+{% endblock %}

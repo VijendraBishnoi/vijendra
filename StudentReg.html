@@ -1,0 +1,440 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+.student-register-page {
+    min-height: 85vh;
+    background: #f4f6fb;
+    padding: 40px 5%;
+}
+
+/* Heading */
+.register-heading {
+    border-left: 5px solid #2459c7;
+    padding-left: 18px;
+    margin-bottom: 30px;
+}
+
+.register-heading h1 {
+    color: #0b2545;
+    font-size: 29px;
+    font-weight: 850;
+    margin-bottom: 7px;
+}
+
+.register-heading p {
+    color: #8994a5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Layout */
+.register-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* Left Panel */
+.register-sidebar {
+    background: linear-gradient(150deg, #0b2545, #2459c7);
+    padding: 35px 27px;
+    border-radius: 15px;
+    color: white;
+}
+
+.register-sidebar .side-icon {
+    font-size: 55px;
+    color: #dbeafe;
+    margin-bottom: 20px;
+}
+
+.register-sidebar h2 {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.register-sidebar p {
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.register-line {
+    width: 55px;
+    height: 4px;
+    background: #8eb8ff;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.register-benefits {
+    border-top: 1px solid rgba(255,255,255,.25);
+    padding-top: 20px;
+    margin-top: 25px;
+    color: #e0ecff;
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+/* Form */
+.register-form-area {
+    padding: 10px 0;
+}
+
+.form-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0b2545;
+    margin-bottom: 6px;
+}
+
+.form-subtitle {
+    color: #8994a5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.register-field {
+    margin-bottom: 5px;
+}
+
+.register-field label {
+    display: block;
+    font-size: 13px;
+    color: #29415f;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.register-input {
+    position: relative;
+}
+
+.register-input i.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #2459c7;
+    font-size: 17px;
+}
+
+.register-input input {
+    width: 100%;
+    height: 48px;
+    padding: 10px 42px 10px 43px;
+    border: 1px solid #dce3ee;
+    border-radius: 9px;
+    background: white;
+    outline: none;
+    color: #18345a;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: .3s;
+}
+
+.register-input input:focus {
+    border-color: #2459c7;
+    box-shadow: 0 0 0 3px rgba(36,89,199,.10);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #718096;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* Button */
+.register-submit {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #2459c7, #13315c);
+    color: white;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.register-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(36,89,199,.22);
+}
+
+/* Result */
+.register-message {
+    margin-top: 25px;
+    padding: 17px 20px;
+    background: #e8f7ee;
+    color: #167747;
+    border-left: 4px solid #22a06b;
+    border-radius: 9px;
+    font-weight: 650;
+}
+
+.register-message a {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 10px 20px;
+    background: #167747;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.register-message a:hover {
+    background: #105c36;
+    color: white;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+    .register-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .student-register-page {
+        padding: 25px 15px;
+    }
+
+    .register-heading h1 {
+        font-size: 23px;
+    }
+
+    .register-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .register-sidebar {
+        padding: 25px;
+    }
+}
+</style>
+
+
+<div class="student-register-page">
+
+    <div class="register-heading">
+        <h1>
+            <i class="bi bi-person-plus-fill"></i>
+            Student Registration
+        </h1>
+        <p>Bright Future Teaching Institute / Register New Student</p>
+    </div>
+
+
+    <div class="register-layout">
+
+        <!-- LEFT INFORMATION PANEL -->
+        <div class="register-sidebar">
+
+            <div class="side-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <h2>
+                Welcome to
+                Bright Future Institute
+            </h2>
+
+            <div class="register-line"></div>
+
+            <p>
+                Register a new student by entering
+                the correct personal and academic
+                information in the registration form.
+            </p>
+
+            <div class="register-benefits">
+                <div>
+                    <i class="bi bi-shield-check"></i>
+                    Secure Student Registration
+                </div>
+
+                <div>
+                    <i class="bi bi-book-fill"></i>
+                    Quality Education
+                </div>
+
+                <div>
+                    <i class="bi bi-person-check-fill"></i>
+                    Student Management System
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+        <div class="register-form-area">
+
+            <h3 class="form-title">Student Details</h3>
+
+            <p class="form-subtitle">
+                Please fill in all the required information.
+            </p>
+
+            <form method="post" action="student_reg">
+
+                <div class="register-grid">
+
+                    <!-- Name -->
+                    <div class="register-field">
+                        <label for="txt1">Student Name</label>
+                        <div class="register-input">
+                            <i class="bi bi-person-fill input-icon"></i>
+                            <input type="text" name="T1" id="txt1"
+                                   placeholder="Enter student name" required>
+                        </div>
+                    </div>
+
+                    <!-- Roll No -->
+                    <div class="register-field">
+                        <label for="txt2">Roll Number</label>
+                        <div class="register-input">
+                            <i class="bi bi-hash input-icon"></i>
+                            <input type="text" name="T2" id="txt2"
+                                   placeholder="Enter roll number" required>
+                        </div>
+                    </div>
+
+                    <!-- Class -->
+                    <div class="register-field">
+                        <label for="txt3">Class</label>
+                        <div class="register-input">
+                            <i class="bi bi-book input-icon"></i>
+                            <input type="text" name="T3" id="txt3"
+                                   placeholder="Enter class" required>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="register-field">
+                        <label for="txt4">Address</label>
+                        <div class="register-input">
+                            <i class="bi bi-geo-alt-fill input-icon"></i>
+                            <input type="text" name="T4" id="txt4"
+                                   placeholder="Enter address" required>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="register-field">
+                        <label for="txt5">Contact Number</label>
+                        <div class="register-input">
+                            <i class="bi bi-telephone-fill input-icon"></i>
+                            <input type="tel" name="T5" id="txt5"
+                                   placeholder="Enter contact number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="register-field">
+                        <label for="txt6">Email Address</label>
+                        <div class="register-input">
+                            <i class="bi bi-envelope-fill input-icon"></i>
+                            <input type="email" name="T6" id="txt6"
+                                   placeholder="Enter email address" required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="register-field">
+                        <label for="txt7">Password</label>
+                        <div class="register-input">
+                            <i class="bi bi-lock-fill input-icon"></i>
+                            <input type="password" name="T7" id="txt7"
+                                   placeholder="Create password" required>
+                            <button type="button" class="password-toggle"
+                                    onclick="togglePassword('txt7','eye7')">
+                                <i class="bi bi-eye-fill" id="eye7"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="register-field">
+                        <label for="txt8">Confirm Password</label>
+                        <div class="register-input">
+                            <i class="bi bi-shield-lock-fill input-icon"></i>
+                            <input type="password" name="T8" id="txt8"
+                                   placeholder="Confirm password" required>
+                            <button type="button" class="password-toggle"
+                                    onclick="togglePassword('txt8','eye8')">
+                                <i class="bi bi-eye-fill" id="eye8"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="register-submit">
+                    <i class="bi bi-person-check-fill"></i>
+                    Register Student
+                </button>
+
+            </form>
+
+            {% if result %}
+            <div class="register-message">
+                <i class="bi bi-check-circle-fill"></i>
+                {{ result }}
+
+                <br>
+
+                <a href="show_students">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Student List
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+function togglePassword(inputId, eyeId) {
+    var input = document.getElementById(inputId);
+    var eye = document.getElementById(eyeId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        eye.classList.remove("bi-eye-fill");
+        eye.classList.add("bi-eye-slash-fill");
+    } else {
+        input.type = "password";
+        eye.classList.remove("bi-eye-slash-fill");
+        eye.classList.add("bi-eye-fill");
+    }
+}
+</script>
+
+{% endblock %}

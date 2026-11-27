@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Grievances | Bright Future</title>
+
+<link rel="stylesheet" href="../static/slate/bootstrap.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+/* General */
+body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+    color: #263b59;
+}
+
+/* Navbar */
+.student-navbar {
+    background: #0b2545;
+    padding: 12px 5%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.student-navbar .navbar-brand {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.student-navbar .navbar-brand:hover {
+    color: #dce8ff;
+}
+
+.student-navbar .nav-link {
+    color: #e4ecff !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px !important;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.student-navbar .nav-link:hover,
+.student-navbar .nav-link.active {
+    background: #2459c7;
+    color: white !important;
+}
+
+.student-navbar .navbar-toggler {
+    border: 1px solid #ffffff80;
+}
+
+.student-navbar .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+@media(max-width: 991px) {
+    .student-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .student-navbar .nav-link {
+        margin-bottom: 5px;
+    }
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(120deg, #0b2545, #2459c7);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 0 0 25px 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #dce8ff;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+/* Section Heading */
+.section-heading {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0b2545;
+    margin: 35px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Grievance Card */
+.grievance-card {
+    background: white;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 18px;
+    border: 1px solid #e3eaf5;
+    box-shadow: 0 5px 18px rgba(11,37,69,0.06);
+    transition: 0.3s;
+}
+
+.grievance-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(11,37,69,0.10);
+}
+
+.grievance-number {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #2459c7;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.info-row i {
+    color: #2459c7;
+    font-size: 17px;
+    min-width: 20px;
+}
+
+.info-label {
+    font-weight: 700;
+    color: #0b2545;
+}
+
+/* Solution Card */
+.solution-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #e3eaf5;
+    box-shadow: 0 5px 18px rgba(11,37,69,0.06);
+}
+
+.solution-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0b2545;
+    margin-bottom: 15px;
+}
+
+.solution-box {
+    background: #effaf3;
+    border-left: 4px solid #198754;
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 15px;
+}
+
+.solution-box p {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.pending-box {
+    background: #fff8e6;
+    border-left: 4px solid #f0ad24;
+    padding: 15px;
+    border-radius: 9px;
+    color: #805b0b;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.empty-state {
+    background: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 14px;
+    border: 1px solid #e3eaf5;
+    color: #718096;
+}
+
+.empty-state i {
+    font-size: 42px;
+    color: #9aabc2;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.empty-state h4 {
+    color: #0b2545;
+    font-weight: 700;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 22px 10px;
+    color: #718096;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+/* Mobile */
+@media(max-width: 576px) {
+    .page-header {
+        padding: 30px 18px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .section-heading {
+        font-size: 20px;
+    }
+
+    .grievance-card,
+    .solution-card {
+        padding: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg student-navbar">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="studenthome">
+            <i class="bi bi-mortarboard-fill"></i>
+            Bright Future
+        </a>
+
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#studentNavbar"
+        aria-controls="studentNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="studentNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="studenthome">
+                        <i class="bi bi-house-door-fill"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="student_grievance">
+                        <i class="bi bi-chat-square-text-fill"></i>
+                        Grievance
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="my_grievance">
+                        <i class="bi bi-chat-left-dots-fill"></i>
+                        My Grievance
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="student_change_password">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        Change Password
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="logout"
+                    onclick="return confirmLogout();">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+
+    <div class="container">
+
+        <h1>
+            <i class="bi bi-chat-square-heart-fill"></i>
+            My Grievances
+        </h1>
+
+        <p>
+            View your submitted grievances and their solutions.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="main-container">
+
+    <!-- MY GRIEVANCES -->
+    <h2 class="section-heading">
+        <i class="bi bi-chat-left-text-fill"></i>
+        My Submitted Grievances
+    </h2>
+
+    {% if grievance %}
+
+        {% for g in grievance %}
+
+        <div class="grievance-card">
+
+            <span class="grievance-number">
+                <i class="bi bi-hash"></i>
+                Grievance {{ loop.index }}
+            </span>
+
+            <div class="info-row">
+                <i class="bi bi-bookmark-fill"></i>
+                <div>
+                    <span class="info-label">Subject :</span>
+                    {{ g[2] }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <i class="bi bi-chat-text-fill"></i>
+                <div>
+                    <span class="info-label">Message :</span>
+                    {{ g[3] }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                <div>
+                    <span class="info-label">Date :</span>
+                    {{ g[4] }}
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h4>No Grievances Found</h4>
+            <p>You have not submitted any grievances yet.</p>
+        </div>
+
+    {% endif %}
+
+
+    <!-- SOLUTIONS -->
+    <h2 class="section-heading">
+        <i class="bi bi-check-circle-fill"></i>
+        Solutions to My Grievances
+    </h2>
+
+    {% if record %}
+
+        {% for d in record %}
+
+        <div class="solution-card">
+
+            <h3>
+                <i class="bi bi-file-earmark-text-fill"></i>
+                Grievance Details
+            </h3>
+
+            <div class="info-row">
+                <i class="bi bi-bookmark-fill"></i>
+                <div>
+                    <span class="info-label">Subject :</span>
+                    {{ d[2] }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <i class="bi bi-chat-text-fill"></i>
+                <div>
+                    <span class="info-label">Message :</span>
+                    {{ d[3] }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <i class="bi bi-calendar-event-fill"></i>
+                <div>
+                    <span class="info-label">Date :</span>
+                    {{ d[4] }}
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>
+                <i class="bi bi-patch-check-fill"></i>
+                Admin Solution
+            </h3>
+
+            {% if d[6] %}
+
+                <div class="solution-box">
+
+                    <p>
+                        <strong>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Solution :
+                        </strong>
+                        {{ d[6] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="bi bi-person-fill"></i>
+                            Solution By :
+                        </strong>
+                        {{ d[8] }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="bi bi-calendar-check-fill"></i>
+                            Solution Date :
+                        </strong>
+                        {{ d[7] }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div class="pending-box">
+                    <i class="bi bi-hourglass-split"></i>
+                    Grievance Pending - Solution Not Available Yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% elif msg %}
+
+        <div class="empty-state">
+            <i class="bi bi-info-circle"></i>
+            <h4>{{ msg }}</h4>
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <i class="bi bi-chat-square-dots"></i>
+            <h4>No Solution Records Found</h4>
+            <p>Your grievance solution details will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Bright Future Institute. All Rights Reserved.
+</div>
+
+
+<script src="../static/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+
+<script>
+function confirmLogout() {
+    return confirm("Are you sure you want to logout?");
+}
+</script>
+
+</body>
+</html>

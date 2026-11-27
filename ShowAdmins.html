@@ -1,0 +1,365 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .al-page {
+        min-height: 75vh;
+        padding: 35px 22px;
+        background: #f3f7fa;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .al-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* Page heading */
+    .al-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 24px;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #dce7ed;
+    }
+
+    .al-heading-left {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .al-heading-icon {
+        width: 62px;
+        height: 62px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #102747;
+        color: #ffffff;
+        font-size: 29px;
+    }
+
+    .al-heading h1 {
+        color: #102747;
+        font-size: 30px;
+        margin: 0 0 8px;
+    }
+
+    .al-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .al-count {
+        color: #117f7b;
+        font-size: 13px;
+        font-weight: bold;
+        white-space: nowrap;
+        background: #e1f4f2;
+        padding: 10px 15px;
+        border-radius: 7px;
+    }
+
+    /* Column heading */
+    .al-column-head {
+        display: grid;
+        grid-template-columns: 1.1fr 1.3fr 1fr 1.5fr;
+        gap: 18px;
+        padding: 14px 20px;
+        background: #102747;
+        color: #ffffff;
+        border-radius: 8px 8px 0 0;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+    }
+
+    /* Admin rows - no cards */
+    .al-list {
+        background: #ffffff;
+        border-bottom: 1px solid #dce7ed;
+        border-radius: 0 0 8px 8px;
+        overflow: hidden;
+    }
+
+    .al-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1.3fr 1fr 1.5fr;
+        gap: 18px;
+        align-items: center;
+        padding: 22px 20px;
+        border-bottom: 1px solid #e7edf2;
+        transition: background 0.2s ease;
+    }
+
+    .al-row:last-child {
+        border-bottom: none;
+    }
+
+    .al-row:hover {
+        background: #f0f9f8;
+    }
+
+    .al-name {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+    }
+
+    .al-avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #dff3f1;
+        color: #117f7b;
+        font-size: 17px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .al-name-text {
+        color: #102747;
+        font-size: 14px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    .al-value {
+        color: #536477;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    .al-mobile-label {
+        display: none;
+        color: #117f7b;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        margin-bottom: 5px;
+    }
+
+    /* Empty / message section */
+    .al-empty {
+        padding: 45px 20px;
+        text-align: center;
+        background: #ffffff;
+        border-top: 4px solid #159b96;
+        border-radius: 8px;
+    }
+
+    .al-empty-icon {
+        font-size: 38px;
+        color: #117f7b;
+        margin-bottom: 12px;
+    }
+
+    .al-empty h2 {
+        color: #102747;
+        font-size: 22px;
+        margin: 0 0 10px;
+    }
+
+    .al-empty p {
+        color: #718096;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .al-footer {
+        margin-top: 18px;
+        color: #718096;
+        font-size: 12px;
+        text-align: right;
+    }
+
+    @media (max-width: 800px) {
+        .al-column-head {
+            display: none;
+        }
+
+        .al-list {
+            background: transparent;
+            border-radius: 0;
+            overflow: visible;
+        }
+
+        .al-row {
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 16px;
+            padding: 22px;
+            background: #ffffff;
+            border: none;
+            border-left: 4px solid #159b96;
+            border-radius: 0;
+        }
+
+        .al-mobile-label {
+            display: block;
+        }
+
+        .al-name {
+            grid-column: 1 / -1;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e7edf2;
+        }
+
+        .al-footer {
+            text-align: left;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .al-page {
+            padding: 24px 12px;
+        }
+
+        .al-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .al-heading-icon {
+            width: 52px;
+            height: 52px;
+            font-size: 24px;
+        }
+
+        .al-heading h1 {
+            font-size: 25px;
+        }
+
+        .al-row {
+            grid-template-columns: 1fr;
+            gap: 17px;
+            padding: 20px 17px;
+        }
+
+        .al-name {
+            grid-column: auto;
+        }
+    }
+</style>
+
+<div class="al-page">
+    <div class="al-container">
+
+        <!-- Page Heading -->
+        <div class="al-heading">
+            <div class="al-heading-left">
+                <div class="al-heading-icon">♙</div>
+
+                <div>
+                    <h1>Admin Directory</h1>
+                    <p>View and manage administrator information.</p>
+                </div>
+            </div>
+
+            {% if record %}
+                <div class="al-count">
+                    Total Admins: {{ record|length }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if record %}
+
+            <!-- Desktop Column Headings -->
+            <div class="al-column-head">
+                <div>Administrator</div>
+                <div>Address</div>
+                <div>Contact</div>
+                <div>Email Address</div>
+            </div>
+
+            <!-- Admin List -->
+            <div class="al-list">
+
+                {% for d in record %}
+                <div class="al-row">
+
+
+            <div class="al-name">
+                <div class="al-number">
+                    {{ loop.index }}
+                </div>
+
+                <div class="al-avatar">
+                    🧑‍💼
+                </div>
+
+                <div>
+                    <span class="al-mobile-label">Administrator</span>
+                    <div class="al-name-text">{{ d[0] }}</div>
+                </div>
+            </div>
+
+
+                    <div class="al-value">
+                        <span class="al-mobile-label">Address</span>
+                        {{ d[1] }}
+                    </div>
+
+                    <div class="al-value">
+                        <span class="al-mobile-label">Contact</span>
+                        {{ d[2] }}
+                    </div>
+
+                    <div class="al-value">
+                        <span class="al-mobile-label">Email Address</span>
+                        {{ d[3] }}
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="al-footer">
+                Administrator records
+            </div>
+
+        {% elif msg %}
+
+            <div class="al-empty">
+                <div class="al-empty-icon">ⓘ</div>
+                <h2>Admin Information</h2>
+                <p>{{ msg }}</p>
+            </div>
+
+        {% else %}
+
+            <div class="al-empty">
+                <div class="al-empty-icon">♙</div>
+                <h2>No Admin Records Found</h2>
+                <p>Administrator information is not available right now.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

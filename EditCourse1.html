@@ -1,0 +1,174 @@
+
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+    .course-result-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: #f4f6fb;
+    }
+
+    .result-wrapper {
+        width: 100%;
+        max-width: 750px;
+        background: #ffffff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(11, 37, 69, 0.12);
+    }
+
+    .result-header {
+        background: linear-gradient(135deg, #0b2545, #2459c7);
+        padding: 35px 25px;
+        text-align: center;
+        color: white;
+    }
+
+    .result-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.16);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        font-size: 35px;
+    }
+
+    .result-header h1 {
+        font-size: 27px;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .result-content {
+        padding: 35px;
+        text-align: center;
+    }
+
+    .result-message {
+        background: #e8f5ee;
+        color: #167343;
+        border: 1px solid #c8e9d5;
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 28px;
+        overflow-wrap: anywhere;
+    }
+
+    .continue-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 30px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2f6fed, #2459c7);
+        color: white;
+        font-size: 16px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 6px 16px rgba(47,111,237,0.22);
+    }
+
+    .continue-btn:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 9px 20px rgba(47,111,237,0.3);
+    }
+
+    .result-footer {
+        margin-top: 28px;
+        color: #7b8798;
+        font-size: 13px;
+    }
+
+    @media (max-width: 576px) {
+        .result-wrapper {
+            border-radius: 16px;
+        }
+
+        .result-header {
+            padding: 28px 18px;
+        }
+
+        .result-header h1 {
+            font-size: 22px;
+        }
+
+        .result-content {
+            padding: 25px 18px;
+        }
+
+        .result-message {
+            font-size: 15px;
+        }
+
+        .continue-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="course-result-page">
+    <div class="result-wrapper">
+
+        <div class="result-header">
+            <div class="result-icon">
+                <i class="bi bi-book-half"></i>
+            </div>
+
+            <h1>Course Details Edit</h1>
+            <p class="mb-0 mt-2">Bright Future Institute</p>
+        </div>
+
+        <div class="result-content">
+
+            {% if msg %}
+
+                <div class="result-message">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ msg }}
+                </div>
+
+                <form method="post" action="view_student">
+                    <input type="hidden" name="H1" value="{{ email }}" />
+
+                    <button type="submit" class="continue-btn">
+                        <i class="bi bi-arrow-left-circle"></i>
+                        Continue
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+            {% else %}
+
+                <div class="result-message">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    No update message available.
+                </div>
+
+            {% endif %}
+
+            <div class="result-footer">
+                <i class="bi bi-shield-check me-1"></i>
+                Bright Future Institute | Student Management System
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

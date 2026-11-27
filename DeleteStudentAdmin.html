@@ -1,0 +1,464 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+/* Bright Future - Delete Student Page */
+.bf-delete-page {
+    min-height: 78vh;
+    padding: 45px 18px;
+    background:
+        radial-gradient(circle at 5% 10%, #dbeafe 0, transparent 28%),
+        linear-gradient(135deg, #f8fafc, #eef2ff);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bf-delete-layout {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.13);
+}
+
+/* Left warning section */
+.bf-delete-warning {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 35px;
+    color: white;
+    background: linear-gradient(155deg, #101e40, #172f62 65%, #233f7a);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 480px;
+}
+
+.bf-delete-warning::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -120px;
+    top: -65px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,0.035),
+                0 0 0 70px rgba(255,255,255,0.025);
+}
+
+.bf-delete-brand {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #bfdbfe;
+    text-transform: uppercase;
+}
+
+.bf-delete-symbol {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    height: 105px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    transform: rotate(-5deg);
+    margin: 40px 0 28px;
+}
+
+.bf-delete-warning h1 {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.12;
+    font-weight: 850;
+    margin: 0 0 17px;
+    color: #fff;
+}
+
+.bf-delete-warning h1 span {
+    color: #fca5a5;
+}
+
+.bf-delete-warning p {
+    position: relative;
+    z-index: 1;
+    color: #dbeafe;
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 0;
+}
+
+.bf-delete-foot {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+    margin-top: 35px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+}
+
+/* Right details section */
+.bf-delete-content {
+    padding: 45px 42px;
+    min-width: 0;
+}
+
+.bf-delete-eyebrow {
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.bf-delete-content h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172554;
+    margin: 0 0 8px;
+}
+
+.bf-delete-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.bf-delete-line {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.bf-delete-line:last-of-type {
+    border-bottom: none;
+}
+
+.bf-delete-number {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.bf-delete-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.bf-delete-value {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.bf-delete-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.bf-delete-btn {
+    flex: 1;
+    min-height: 49px;
+    padding: 13px 17px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(220,38,38,0.2);
+    transition: 0.25s ease;
+}
+
+.bf-delete-btn:hover {
+    background: #7f1d1d;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(220,38,38,0.25);
+}
+
+.bf-delete-cancel {
+    flex: 1;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    color: #334155;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.bf-delete-cancel:hover {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+.bf-delete-notice {
+    margin-top: 22px;
+    padding: 13px 15px;
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bf-delete-message {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .bf-delete-page {
+        padding: 22px 12px;
+    }
+
+    .bf-delete-layout {
+        grid-template-columns: 1fr;
+        border-radius: 17px;
+    }
+
+    .bf-delete-warning {
+        min-height: auto;
+        padding: 28px 25px;
+    }
+
+    .bf-delete-symbol {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        font-size: 34px;
+        margin: 25px 0 20px;
+    }
+
+    .bf-delete-warning h1 {
+        font-size: 32px;
+    }
+
+    .bf-delete-foot {
+        margin-top: 25px;
+    }
+
+    .bf-delete-content {
+        padding: 30px 23px;
+    }
+
+    .bf-delete-content h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .bf-delete-actions {
+        flex-direction: column;
+    }
+
+    .bf-delete-content {
+        padding: 25px 17px;
+    }
+}
+</style>
+
+<div class="bf-delete-page">
+    <div class="bf-delete-layout">
+
+        <!-- Left Warning Panel -->
+        <section class="bf-delete-warning">
+
+            <div>
+                <div class="bf-delete-brand">
+                    ✦ Bright Future Institute
+                </div>
+
+                <div class="bf-delete-symbol">⚠</div>
+
+                <h1>Delete<br><span>Student</span></h1>
+
+                <p>
+                    You are about to remove a student's record
+                    from the institute. Please review the details
+                    before proceeding.
+                </p>
+            </div>
+
+            <div class="bf-delete-foot">
+                STUDENT MANAGEMENT · ADMIN PANEL
+            </div>
+
+        </section>
+
+        <!-- Right Student Details -->
+        <section class="bf-delete-content">
+
+            <div class="bf-delete-eyebrow">
+                Record Management / Delete
+            </div>
+
+            <h2>Student Information</h2>
+
+            <p class="bf-delete-subtitle">
+                Verify the following information before confirming
+                the deletion.
+            </p>
+
+            {% if record %}
+
+            <form onsubmit="return confirm('Are you sure you want to permanently delete this student record?');"
+                  method="post"
+                  action="delete_student_admin1">
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">01</div>
+                    <div>
+                        <span class="bf-delete-label">Full Name</span>
+                        <div class="bf-delete-value">{{ record[0] }}</div>
+                    </div>
+                </div>
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">02</div>
+                    <div>
+                        <span class="bf-delete-label">Roll Number</span>
+                        <div class="bf-delete-value">{{ record[1] }}</div>
+                    </div>
+                </div>
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">03</div>
+                    <div>
+                        <span class="bf-delete-label">Class</span>
+                        <div class="bf-delete-value">{{ record[2] }}</div>
+                    </div>
+                </div>
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">04</div>
+                    <div>
+                        <span class="bf-delete-label">Address</span>
+                        <div class="bf-delete-value">{{ record[3] }}</div>
+                    </div>
+                </div>
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">05</div>
+                    <div>
+                        <span class="bf-delete-label">Contact Number</span>
+                        <div class="bf-delete-value">{{ record[4] }}</div>
+                    </div>
+                </div>
+
+                <div class="bf-delete-line">
+                    <div class="bf-delete-number">06</div>
+                    <div>
+                        <span class="bf-delete-label">Email Address</span>
+                        <div class="bf-delete-value">{{ record[5] }}</div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="H2" value="{{ record[5] }}"/>
+
+
+                <div class="bf-delete-notice">
+                    ⚠ <strong>Important:</strong> Deleting this record
+                    may permanently remove the student's information.
+                    Make sure you have selected the correct student.
+                </div>
+
+                <div class="bf-delete-actions">
+                    <button type="submit" class="bf-delete-btn">
+                        🗑 Delete Student
+                    </button>
+
+
+
+
+
+                    
+                </div>
+
+            </form>
+
+            <form action="view_student_admin"  method="post">
+                        <input type="hidden" name="H1" value="{{email}}">
+
+                        <button type="submit" class="bf-delete-cancel">← Cancel</button>
+
+                    </form>
+
+            {% else %}
+
+                <div class="bf-delete-notice">
+                    No student record is available to delete.
+                    Please return to the student list.
+                </div>
+
+                <a href="view_student_admin" class="bf-delete-cancel"
+                   style="margin-top:20px;">
+                    ← Back to Students
+                </a>
+
+            {% endif %}
+
+            {% if msg %}
+                <div class="bf-delete-message">
+                    {{ msg }}
+                </div>
+            {% endif %}
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,685 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+/* ===== Bright Future Premium Student Editor ===== */
+
+.bf-premium-page,
+.bf-premium-page * {
+    box-sizing: border-box;
+}
+
+.bf-premium-page {
+    min-height: 85vh;
+    padding: 45px 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 5% 5%, rgba(79, 125, 255, .13), transparent 35%),
+        radial-gradient(ellipse at 95% 95%, rgba(122, 92, 255, .12), transparent 35%),
+        #f4f6fc;
+}
+
+.bf-premium-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Top heading */
+
+.bf-premium-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.bf-premium-heading .eyebrow {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid #d9e4ff;
+    border-radius: 30px;
+    color: #2459c7;
+    background: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.bf-premium-heading h1 {
+    color: #102747;
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 850;
+    letter-spacing: -1px;
+    margin: 0 0 10px;
+}
+
+.bf-premium-heading p {
+    color: #748199;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Main card */
+
+.bf-premium-card {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid #e3e8f3;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(23, 43, 85, .12);
+}
+
+/* Left decorative panel */
+
+.bf-premium-side {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 610px;
+    padding: 32px 27px;
+    color: #fff;
+    background: linear-gradient(155deg, #102747 0%, #173e80 55%, #285fe1 100%);
+}
+
+.bf-premium-side::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -115px;
+    top: 100px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 28px rgba(255,255,255,.035),
+        0 0 0 58px rgba(255,255,255,.025);
+}
+
+.bf-premium-side::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    left: -100px;
+    bottom: 50px;
+    border-radius: 50%;
+    background: rgba(126, 164, 255, .12);
+}
+
+.bf-side-content,
+.bf-side-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+.bf-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.bf-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 15px;
+    background: rgba(255,255,255,.13);
+    font-size: 24px;
+}
+
+.bf-brand-text strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bf-brand-text span {
+    display: block;
+    margin-top: 3px;
+    color: #c4d7ff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.bf-side-tag {
+    color: #bdd1ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.bf-premium-side h2 {
+    max-width: 250px;
+    color: #fff;
+    font-size: 33px;
+    line-height: 1.23;
+    letter-spacing: -.8px;
+    margin: 0 0 18px;
+}
+
+.bf-premium-side .side-description {
+    color: #d3e0ff;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.bf-student-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    margin: 35px 0 20px;
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 32px;
+    background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.06));
+    box-shadow: inset 0 1px rgba(255,255,255,.14);
+    font-size: 55px;
+    transform: rotate(-5deg);
+}
+
+.bf-side-bottom {
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.17);
+}
+
+.bf-side-bottom strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.bf-side-bottom span {
+    color: #c4d7ff;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Right form */
+
+.bf-premium-form-area {
+    min-width: 0;
+    padding: 37px 38px;
+}
+
+.bf-form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.bf-form-heading h2 {
+    color: #142947;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.bf-form-heading p {
+    color: #8994a8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.bf-edit-badge {
+    flex-shrink: 0;
+    padding: 9px 12px;
+    color: #2459c7;
+    background: #edf3ff;
+    border: 1px solid #dbe6ff;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.bf-premium-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 18px;
+}
+
+.bf-premium-field {
+    min-width: 0;
+}
+
+.bf-premium-field label {
+    display: block;
+    color: #34445f;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.bf-input-wrap {
+    position: relative;
+}
+
+.bf-input-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.bf-premium-field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+    padding: 0 12px 0 43px;
+    color: #1d2f4b;
+    background: #f8faff;
+    border: 1px solid #e1e7f2;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: all .22s ease;
+}
+
+.bf-premium-field input::placeholder {
+    color: #a2acbd;
+}
+
+.bf-premium-field input:hover {
+    border-color: #b6c9f7;
+    background: #fff;
+}
+
+.bf-premium-field input:focus {
+    border-color: #4779ef;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(71, 121, 239, .11);
+}
+
+.bf-premium-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 31px;
+    padding-top: 24px;
+    border-top: 1px solid #edf0f6;
+}
+
+.bf-premium-save,
+.bf-premium-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 49px;
+    padding: 0 20px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .22s ease;
+}
+
+.bf-premium-save {
+    flex: 1;
+    color: #fff;
+    border: 0;
+    background: linear-gradient(115deg, #2459c7, #4779ef);
+    box-shadow: 0 9px 20px rgba(47, 96, 211, .23);
+}
+
+.bf-premium-save:hover {
+    background: linear-gradient(115deg, #102747, #2459c7);
+    box-shadow: 0 12px 25px rgba(47, 96, 211, .30);
+    transform: translateY(-2px);
+}
+
+.bf-premium-reset {
+    color: #435574;
+    border: 1px solid #e1e7f2;
+    background: #fff;
+}
+
+.bf-premium-reset:hover {
+    color: #2459c7;
+    background: #f0f5ff;
+    border-color: #c8d8ff;
+}
+
+.bf-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 13px 14px;
+    border: 1px solid #e3ebff;
+    border-radius: 10px;
+    color: #6c7c98;
+    background: #f7f9ff;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.bf-form-note span {
+    font-size: 15px;
+}
+
+.bf-premium-message {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 15px 18px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.bf-premium-footer {
+    text-align: center;
+    margin-top: 27px;
+    color: #8a95a9;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.bf-premium-footer strong {
+    color: #2459c7;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .bf-premium-card {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    .bf-premium-side {
+        padding: 27px 21px;
+    }
+
+    .bf-premium-side h2 {
+        font-size: 28px;
+    }
+
+    .bf-premium-form-area {
+        padding: 30px 24px;
+    }
+
+    .bf-form-heading {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 650px) {
+    .bf-premium-page {
+        padding: 28px 12px;
+    }
+
+    .bf-premium-heading {
+        margin-bottom: 23px;
+    }
+
+    .bf-premium-card {
+        grid-template-columns: 1fr;
+        border-radius: 19px;
+    }
+
+    .bf-premium-side {
+        min-height: auto;
+        padding: 23px;
+    }
+
+    .bf-brand {
+        margin-bottom: 25px;
+    }
+
+    .bf-premium-side h2 {
+        max-width: 320px;
+        font-size: 27px;
+    }
+
+    .bf-premium-side .side-description {
+        max-width: 400px;
+    }
+
+    .bf-student-art {
+        width: 75px;
+        height: 75px;
+        margin: 22px 0 18px;
+        border-radius: 22px;
+        font-size: 38px;
+    }
+
+    .bf-side-bottom {
+        padding-top: 16px;
+    }
+
+    .bf-premium-form-area {
+        padding: 25px 19px;
+    }
+
+    .bf-form-heading {
+        margin-bottom: 24px;
+    }
+
+    .bf-form-heading h2 {
+        font-size: 23px;
+    }
+
+    .bf-premium-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .bf-premium-actions {
+        flex-direction: column;
+    }
+
+    .bf-premium-save,
+    .bf-premium-reset {
+        width: 100%;
+        flex: auto;
+        min-height: 48px;
+    }
+}
+</style>
+
+<div class="bf-premium-page">
+    <div class="bf-premium-wrap">
+
+        <div class="bf-premium-heading">
+            <span class="eyebrow">Student Administration</span>
+            <h1>Bright Future Teaching Institute</h1>
+            <p>Manage student records with a smarter, simpler experience.</p>
+        </div>
+
+        {% if record %}
+        <div class="bf-premium-card">
+
+            <!-- Decorative Left Panel -->
+            <aside class="bf-premium-side">
+                <div class="bf-side-content">
+
+                    <div class="bf-brand">
+                        <div class="bf-brand-icon">🎓</div>
+                        <div class="bf-brand-text">
+                            <strong>BRIGHT FUTURE</strong>
+                            <span>Teaching Institute</span>
+                        </div>
+                    </div>
+
+                    <div class="bf-side-tag">Student Profile</div>
+
+                    <h2>Every student has a bright future.</h2>
+
+                    <p class="side-description">
+                        Keep student information accurate and up to date.
+                        Small updates help maintain better academic records.
+                    </p>
+
+                    <div class="bf-student-art">👨‍🎓</div>
+                </div>
+
+                <div class="bf-side-bottom">
+                    <strong>✦ Learn Today. Lead Tomorrow.</strong>
+                    <span>
+                        Your learning journey matters.<br>
+                        Keep your details updated.
+                    </span>
+                </div>
+            </aside>
+
+            <!-- Edit Form -->
+            <section class="bf-premium-form-area">
+
+                <div class="bf-form-heading">
+                    <div>
+                        <h2>Edit Student Details</h2>
+                        <p>Update the information below and save your changes.</p>
+                    </div>
+                    <span class="bf-edit-badge">✎ EDIT MODE</span>
+                </div>
+
+                <form method="post" action="edit_student_admin1">
+
+                    <div class="bf-premium-grid">
+
+                        <div class="bf-premium-field">
+                            <label for="txt1">Student Name</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">👤</span>
+                                <input value="{{ record[0] }}"
+                                       type="text"
+                                       name="T1"
+                                       id="txt1"
+                                       placeholder="Full name"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="bf-premium-field">
+                            <label for="txt2">Roll Number</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">🪪</span>
+                                <input value="{{ record[1] }}"
+                                       type="text"
+                                       name="T2"
+                                       id="txt2"
+                                       placeholder="Roll number"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="bf-premium-field">
+                            <label for="txt3">Class</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">📚</span>
+                                <input value="{{ record[2] }}"
+                                       type="text"
+                                       name="T3"
+                                       id="txt3"
+                                       placeholder="Class or course"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="bf-premium-field">
+                            <label for="txt4">Address</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">📍</span>
+                                <input value="{{ record[3] }}"
+                                       type="text"
+                                       name="T4"
+                                       id="txt4"
+                                       placeholder="Residential address"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="bf-premium-field">
+                            <label for="txt5">Contact Number</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">📞</span>
+                                <input value="{{ record[4] }}"
+                                       type="tel"
+                                       name="T5"
+                                       id="txt5"
+                                       placeholder="Phone number"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="bf-premium-field">
+                            <label for="txt6">Email Address</label>
+                            <div class="bf-input-wrap">
+                                <span class="bf-input-icon">✉️</span>
+                                <input readonly value="{{ record[5] }}"
+                                       type="email"
+                                       name="T6"
+                                       id="txt6"
+                                       placeholder="Email address"
+                                       required>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="bf-premium-actions">
+                        <button type="submit" class="bf-premium-save">
+                            <span>💾</span> Save Changes
+                            <span>→</span>
+                        </button>
+
+                        <button type="reset" class="bf-premium-reset">
+                            ↺ Reset
+                        </button>
+                    </div>
+
+                    <div class="bf-form-note">
+                        <span>🔒</span>
+                        <div>
+                            Please verify the details before saving.
+                            Make sure the contact number and email are correct.
+                        </div>
+                    </div>
+
+                </form>
+            </section>
+        </div>
+        {% endif %}
+
+        {% if msg %}
+        <div class="bf-premium-message">
+            ℹ️ {{ msg }}
+        </div>
+        {% endif %}
+
+        <div class="bf-premium-footer">
+            <strong>Bright Future Teaching Institute</strong><br>
+            Building Knowledge · Shaping Futures ✨
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

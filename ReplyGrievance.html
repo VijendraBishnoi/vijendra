@@ -1,0 +1,247 @@
+
+{% extends 'A1.html' %}
+
+{% block title %}Give Solution | Bright Future Institute{% endblock %}
+
+{% block m1 %}
+
+<style>
+.solution-page {
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.solution-heading {
+    margin-bottom: 25px;
+}
+
+.solution-heading h2 {
+    color: #0b2545;
+    font-weight: 750;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.solution-heading p {
+    color: #6b7280;
+    margin: 0;
+    font-size: 14px;
+}
+
+.solution-container {
+    background: #fff;
+    border: 1px solid #e3e8ef;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(11, 37, 69, 0.07);
+}
+
+.solution-top {
+    background: linear-gradient(120deg, #0b2545, #2459c7);
+    padding: 24px 30px;
+    color: white;
+}
+
+.solution-top h4 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.solution-top p {
+    margin: 0;
+    font-size: 13px;
+    opacity: .85;
+}
+
+.solution-form {
+    padding: 30px;
+}
+
+.form-label-custom {
+    display: block;
+    font-weight: 650;
+    color: #1f2937;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.form-control-custom {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: #f7f9fc;
+    color: #475569;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 22px;
+    box-sizing: border-box;
+}
+
+.form-control-custom:focus {
+    border-color: #2f6fed;
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, .12);
+}
+
+textarea.form-control-custom {
+    background: #fff;
+    color: #1f2937;
+    min-height: 160px;
+    resize: vertical;
+}
+
+textarea.form-control-custom::placeholder {
+    color: #9ca3af;
+}
+
+.send-btn {
+    background: linear-gradient(120deg, #2f6fed, #2459c7);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 650;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.send-btn:hover {
+    background: #0b2545;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(47, 111, 237, .2);
+}
+
+.solution-note {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #1e40af;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.ea-message {
+    margin-top: 22px;
+    padding: 15px 18px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    color: #166534;
+    font-weight: 600;
+}
+
+@media(max-width: 576px) {
+    .solution-page {
+        margin: 15px auto;
+    }
+
+    .solution-heading h2 {
+        font-size: 23px;
+    }
+
+    .solution-top {
+        padding: 20px;
+    }
+
+    .solution-form {
+        padding: 20px;
+    }
+
+    .send-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="solution-page">
+
+    <div class="solution-heading">
+        <h2>
+            <i class="bi bi-chat-square-text"></i>
+            Give Solution
+        </h2>
+        <p>Review the student's grievance and provide an appropriate solution.</p>
+    </div>
+
+    {% if record %}
+
+    <div class="solution-container">
+
+        <div class="solution-top">
+            <h4>
+                <i class="bi bi-pencil-square"></i>
+                Grievance Response
+            </h4>
+            <p>Write your response carefully before sending it to the student.</p>
+        </div>
+
+        <form method="post" action="reply_grievance1" class="solution-form">
+
+            <input type="hidden" name="gid" value="{{ record[0] }}"/>
+
+            <div class="solution-note">
+                <i class="bi bi-info-circle-fill"></i>
+                Student's subject and query are displayed below for reference.
+            </div>
+
+            <label for="txt1" class="form-label-custom">
+                <i class="bi bi-bookmark"></i> Grievance Subject
+            </label>
+
+            <input
+                class="form-control-custom"
+                readonly
+                value="{{ record[2] }}"
+                type="text"
+                name="T1"
+                id="txt1"
+                required
+            >
+
+            <label for="txt2" class="form-label-custom">
+                <i class="bi bi-chat-left-text"></i> Student Query
+            </label>
+
+            <textarea
+                class="form-control-custom"
+                readonly
+                name="T2"
+                id="txt2"
+                rows="4"
+                required>{{ record[3] }}</textarea>
+
+            <label for="txt3" class="form-label-custom">
+                <i class="bi bi-pencil-square"></i> Your Solution
+            </label>
+
+            <textarea
+                class="form-control-custom"
+                name="T3"
+                id="txt3"
+                rows="6"
+                placeholder="Write your solution or response here..."
+                required></textarea>
+
+            <button type="submit" class="send-btn">
+                <i class="bi bi-send-fill"></i>
+                &nbsp; Send Solution
+            </button>
+
+        </form>
+    </div>
+
+    {% endif %}
+
+    {% if msg %}
+        <div class="ea-message">
+            <i class="bi bi-check-circle-fill"></i>
+            &nbsp; {{ msg }}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

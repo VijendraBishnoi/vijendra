@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bright Future Teaching Institute</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0b2545;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .logo-icon {
+            background: #2f6fed;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .logo h2 {
+            font-size: 21px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #bfdbfe;
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;
+        }
+
+        .login-btn {
+            background: #2f6fed;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background: #2459c7;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 530px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                radial-gradient(circle at 85% 25%,
+                #dbeafe 0%, transparent 30%),
+                linear-gradient(135deg, #ffffff, #eef4ff);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #2459c7;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 57px);
+            line-height: 1.2;
+            color: #0b2545;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #2f6fed;
+        }
+
+        .hero-content > p {
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 9px;
+            display: inline-block;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #2f6fed;
+            color: white;
+            box-shadow: 0 8px 20px #2f6fed30;
+        }
+
+        .primary-btn:hover {
+            background: #2459c7;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            color: #0b2545;
+            border: 1px solid #cbd5e1;
+            background: white;
+        }
+
+        .secondary-btn:hover {
+            border-color: #2f6fed;
+            color: #2f6fed;
+        }
+
+        /* Hero Illustration */
+        .hero-visual {
+            width: 350px;
+            min-width: 280px;
+            height: 350px;
+            background: linear-gradient(135deg, #0b2545, #2f6fed);
+            border-radius: 35% 65% 60% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 25px 60px #0b254530;
+        }
+
+        .hero-visual .cap {
+            font-size: 125px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px #0b254520;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .card-one {
+            top: 25px;
+            right: -20px;
+        }
+
+        .card-two {
+            bottom: 30px;
+            left: -25px;
+        }
+
+        /* Features */
+        .features {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #2f6fed;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .features h2 {
+            font-size: 34px;
+            color: #0b2545;
+            margin: 12px 0;
+        }
+
+        .section-description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            text-align: left;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px 22px;
+            border: 1px solid #e3e8ef;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px #0b254510;
+            border-color: #bfdbfe;
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f0fe;
+            border-radius: 13px;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #0b2545;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Call to Action */
+        .cta {
+            margin: 10px 7% 70px;
+            padding: 45px 30px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #0b2545, #2459c7);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #dbeafe;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .cta .primary-btn {
+            background: white;
+            color: #0b2545;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #071b33;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 950px) {
+            .hero {
+                padding: 60px 5%;
+                gap: 30px;
+            }
+
+            .hero-visual {
+                width: 280px;
+                min-width: 240px;
+                height: 280px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+
+            .logo h2 {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .login-btn {
+                padding: 10px 16px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 6%;
+            }
+
+            .hero-content > p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                width: 250px;
+                min-width: 0;
+                height: 250px;
+                margin: 10px auto;
+            }
+
+            .hero-visual .cap {
+                font-size: 95px;
+            }
+
+            .floating-card {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            .card-one {
+                right: -10px;
+            }
+
+            .card-two {
+                left: -10px;
+            }
+
+            .features {
+                padding: 50px 5%;
+            }
+
+            .features h2 {
+                font-size: 27px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                text-align: center;
+            }
+
+            .feature-icon {
+                margin: 0 auto 18px;
+            }
+
+            .cta {
+                margin: 0 5% 45px;
+                padding: 35px 20px;
+            }
+
+            .cta h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div>
+                <h2>BRIGHT FUTURE</h2>
+                <p>TEACHING INSTITUTE</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">About</a>
+            <a href="#courses">Courses</a>
+            <a href="{{ url_for('login') }}" class="login-btn">
+                Login ↗
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="tagline">
+                ✨ LEARN • GROW • SUCCEED
+            </div>
+
+            <h1>
+                Build Your Future With
+                <span>Quality Education</span>
+            </h1>
+
+            <p>
+                Welcome to Bright Future Teaching Institute!
+                Hum students ko quality education, expert guidance
+                aur ek behtar learning environment provide karne
+                ke liye dedicated hain. Aaj hi apni learning journey
+                shuru karein.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="primary-btn">
+                    Login to Continue →
+                </a>
+
+                <a href="#courses" class="secondary-btn">
+                    Explore More ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="cap">🎓</div>
+
+            <div class="floating-card card-one">
+                📚 Smart Learning
+            </div>
+
+            <div class="floating-card card-two">
+                ⭐ Bright Future
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <div class="section-label">WHY CHOOSE US?</div>
+
+        <h2>Education That Makes a Difference</h2>
+
+        <p class="section-description">
+            Apne goals achieve karne ke liye sahi guidance aur
+            learning environment chunein.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Quality Education</h3>
+                <p>
+                    Strong concepts aur practical learning par focus.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Faculty</h3>
+                <p>
+                    Students ko proper guidance aur support.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Smart Learning</h3>
+                <p>
+                    Modern teaching methods ke saath better learning.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Student Success</h3>
+                <p>
+                    Academic growth aur goals achieve karne mein help.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="cta" id="courses">
+
+        <h2>Your Success Story Starts Here!</h2>
+
+        <p>
+            Learn new skills, improve your knowledge and take
+            the next step toward your goals.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="primary-btn">
+            Get Started — Login Now →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Bright Future Teaching Institute. All rights reserved.</p>
+        <p>Learn Today • Lead Tomorrow</p>
+    </footer>
+
+</body>
+</html>

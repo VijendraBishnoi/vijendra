@@ -1,0 +1,163 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+/* Main Page */
+.es-page {
+    min-height: 75vh;
+    padding: 45px 18px;
+    background: #f2f6fa;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.es-container {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Icon */
+.es-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #d9f5ef;
+    border: 2px solid #a7e8dc;
+    color: #0f766e;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+/* Heading */
+.es-tag {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    background: #d9f5ef;
+    color: #0f766e;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.es-container h1 {
+    margin: 0 0 14px;
+    color: #102747;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.es-message {
+    max-width: 580px;
+    margin: 0 auto 28px;
+    padding: 17px 20px;
+    border-left: 4px solid #0d9488;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #526276;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+/* Button */
+.es-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border-radius: 9px;
+    background: #102747;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.es-button:hover {
+    background: #0d9488;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 39, 71, 0.15);
+    text-decoration: none;
+}
+
+.es-footer {
+    margin-top: 32px;
+    color: #8492a4;
+    font-size: 12px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 520px) {
+    .es-page {
+        padding: 35px 16px;
+    }
+
+    .es-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 31px;
+        margin-bottom: 20px;
+    }
+
+    .es-container h1 {
+        font-size: 27px;
+    }
+
+    .es-message {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .es-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+
+<div class="es-page">
+    <div class="es-container">
+
+        <div class="es-icon">✓</div>
+
+        <span class="es-tag">Accountant Management</span>
+
+        <h1>Edit &amp; Save</h1>
+
+        <div class="es-message">
+            {% if msg %}
+                {{ msg }}
+            {% else %}
+                Your accountant details have been processed.
+            {% endif %}
+        </div>
+
+        <a href="show_accountants" class="es-button">
+            <span>←</span>
+            <span>Continue to Accountants</span>
+        </a>
+
+        <div class="es-footer">
+            Accountant Directory &nbsp;•&nbsp; Staff Management
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

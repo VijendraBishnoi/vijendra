@@ -1,0 +1,358 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .ar-page {
+        min-height: 80vh;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f7fa;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .ar-layout {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(16, 39, 71, 0.12);
+    }
+
+    /* Left panel */
+    .ar-sidebar {
+        background: linear-gradient(145deg, #102747, #176b78);
+        color: #ffffff;
+        padding: 45px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .ar-icon {
+        width: 76px;
+        height: 76px;
+        border: 2px solid rgba(255,255,255,0.6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        margin-bottom: 28px;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .ar-sidebar h2 {
+        color: #ffffff;
+        font-size: 30px;
+        line-height: 1.4;
+        margin: 0 0 15px;
+    }
+
+    .ar-sidebar p {
+        color: #e0f2f4;
+        font-size: 15px;
+        line-height: 1.9;
+        margin: 0 0 25px;
+    }
+
+    .ar-sidebar-info {
+        border-top: 1px solid rgba(255,255,255,0.25);
+        padding-top: 20px;
+        color: #d4ebee;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* Registration form */
+    .ar-content {
+        padding: 40px 42px;
+    }
+
+    .ar-eyebrow {
+        color: #117f7b;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .ar-content h1 {
+        color: #102747;
+        font-size: 30px;
+        margin: 0 0 10px;
+    }
+
+    .ar-subtitle {
+        color: #718096;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 25px;
+    }
+
+    .ar-divider {
+        width: 60px;
+        height: 4px;
+        background: #159b96;
+        border-radius: 5px;
+        margin-bottom: 25px;
+    }
+
+    .ar-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px 20px;
+    }
+
+    .ar-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .ar-field label {
+        color: #34465b;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .ar-field input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        height: 46px;
+        padding: 12px 14px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #26384c;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .ar-field input::placeholder {
+        color: #9aa8b7;
+    }
+
+    .ar-field input:focus {
+        border-color: #159b96;
+        box-shadow: 0 0 0 3px rgba(21,155,150,0.12);
+    }
+
+    .ar-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .ar-submit-row {
+        grid-column: 1 / -1;
+        margin-top: 5px;
+    }
+
+    .ar-button {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .ar-button:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(17,127,123,0.2);
+    }
+
+    .ar-button span {
+        font-size: 19px;
+    }
+
+    .ar-result {
+        margin-top: 22px;
+        padding: 14px 16px;
+        background: #e8f6f5;
+        border-left: 4px solid #159b96;
+        border-radius: 6px;
+        color: #145c59;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 800px) {
+        .ar-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .ar-sidebar {
+            padding: 30px 25px;
+        }
+
+        .ar-icon {
+            width: 62px;
+            height: 62px;
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .ar-sidebar h2 {
+            font-size: 25px;
+        }
+
+        .ar-content {
+            padding: 32px 25px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .ar-page {
+            padding: 18px 10px;
+        }
+
+        .ar-form {
+            grid-template-columns: 1fr;
+            gap: 17px;
+        }
+
+        .ar-field.full,
+        .ar-submit-row {
+            grid-column: auto;
+        }
+
+        .ar-content h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="ar-page">
+    <div class="ar-layout">
+
+        <!-- Left Information Panel -->
+        <div class="ar-sidebar">
+            <div class="ar-icon">♙</div>
+
+            <h2>Admin Registration</h2>
+
+            <p>
+                Create an administrator account to manage
+                your application. Enter the required details
+                carefully to complete registration.
+            </p>
+
+            <div class="ar-sidebar-info">
+                <strong>Administrator Access</strong><br>
+                Use a valid email address and create a strong
+                password to help protect your account.
+            </div>
+        </div>
+
+        <!-- Right Registration Form -->
+        <div class="ar-content">
+
+            <div class="ar-eyebrow">Admin Dashboard</div>
+
+            <h1>Create Account</h1>
+
+            <p class="ar-subtitle">
+                Fill in your details to register a new administrator.
+            </p>
+
+            <div class="ar-divider"></div>
+
+            <form   method="post" action="admin_reg" class="ar-form">
+
+                <div class="ar-field">
+                    <label for="txt1">Full Name</label>
+                    <input type="text"
+                           name="T1"
+                           id="txt1"
+                           placeholder="Enter your name"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="ar-field">
+                    <label for="txt2">Address</label>
+                    <input type="text"
+                           name="T2"
+                           id="txt2"
+                           placeholder="Enter your address"
+                           autocomplete="street-address"
+                           required>
+                </div>
+
+                <div class="ar-field">
+                    <label for="txt3">Contact Number</label>
+                    <input type="tel"
+                           name="T3"
+                           id="txt3"
+                           placeholder="Enter contact number"
+                           autocomplete="tel"
+                           required>
+                </div>
+
+                <div class="ar-field">
+                    <label for="txt4">Email Address</label>
+                    <input type="email"
+                           name="T4"
+                           id="txt4"
+                           placeholder="Enter email address"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="ar-field">
+                    <label for="txt5">Password</label>
+                    <input type="password"
+                           name="T5"
+                           id="txt5"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="ar-field">
+                    <label for="txt6">Confirm Password</label>
+                    <input type="password"
+                           name="T6"
+                           id="txt6"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="ar-submit-row">
+                    <button type="submit" class="ar-button">
+                        Register Admin <span>→</span>
+                    </button>
+                </div>
+
+            </form>
+
+            {% if result %}
+                <div class="ar-result">{{ result }}</div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

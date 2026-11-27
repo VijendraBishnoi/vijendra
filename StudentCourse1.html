@@ -1,0 +1,197 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+    .assign-result {
+        min-height: 78vh;
+        background: #f4f6fb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 18px;
+    }
+
+    .result-box {
+        width: 100%;
+        max-width: 850px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(11,37,69,0.10);
+    }
+
+    .result-sidebar {
+        background: linear-gradient(145deg, #0b2545, #2459c7);
+        color: white;
+        padding: 40px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .success-icon {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.15);
+        border: 2px solid rgba(255,255,255,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 43px;
+        margin-bottom: 22px;
+    }
+
+    .result-sidebar h2 {
+        font-size: 24px;
+        font-weight: 750;
+        margin-bottom: 12px;
+    }
+
+    .result-sidebar p {
+        color: #dce8ff;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .result-content {
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .result-content h1 {
+        color: #0b2545;
+        font-size: 29px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .result-message {
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.8;
+        margin: 12px 0 28px;
+        overflow-wrap: anywhere;
+    }
+
+    .continue-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: fit-content;
+        padding: 13px 27px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #13315c, #2f6fed);
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .continue-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(47,111,237,0.25);
+    }
+
+    .result-footer {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 30px;
+    }
+
+    @media(max-width: 650px) {
+        .result-box {
+            grid-template-columns: 1fr;
+        }
+
+        .result-sidebar {
+            padding: 30px 20px;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .result-content {
+            padding: 35px 24px;
+        }
+
+        .result-content h1 {
+            font-size: 25px;
+        }
+
+        .continue-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="assign-result">
+
+    <div class="result-box">
+
+        <!-- Left Section -->
+        <div class="result-sidebar">
+
+            <div class="success-icon">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+
+            <h2>Course Assignment</h2>
+
+            <p>
+                Bright Future Institute
+                <br>
+                Student Management System
+            </p>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="result-content">
+
+            <h1>Assignment Status</h1>
+
+            <div class="result-message">
+                {% if msg %}
+                    {{ msg }}
+                {% else %}
+                    Your course assignment request has been processed.
+                {% endif %}
+            </div>
+
+            {% if email %}
+                <form method="post" action="view_student">
+                    <input type="hidden" name="H1" value="{{ email }}" />
+
+                    <button type="submit" class="continue-btn">
+                        <i class="bi bi-arrow-left-circle"></i>
+                        Continue to Student
+                    </button>
+                </form>
+            {% endif %}
+
+            <div class="result-footer">
+                © Bright Future Institute | Student Management System
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

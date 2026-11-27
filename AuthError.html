@@ -1,0 +1,176 @@
+
+
+<style>
+/* Authorization Error Page */
+
+.auth-error {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #f4f6fb, #eef2ff);
+    font-family: Arial, sans-serif;
+}
+
+.error-container {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    padding: 50px 35px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(11, 37, 69, 0.10);
+    border: 1px solid #e8edf5;
+    animation: slideUp 0.7s ease;
+}
+
+.error-icon {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #dc3545;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    font-weight: bold;
+    border: 8px solid #ffe0e0;
+}
+
+.error-code {
+    font-size: 14px;
+    font-weight: 700;
+    color: #dc3545;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.error-container h1 {
+    color: #0b2545;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.error-container h2 {
+    color: #dc3545;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.error-container p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.error-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, #0b2545, #2459c7);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: 0 6px 18px rgba(36, 89, 199, 0.22);
+}
+
+.error-btn:hover {
+    background: #dc3545;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(220, 53, 69, 0.25);
+}
+
+.error-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 576px) {
+    .error-container {
+        padding: 40px 20px;
+    }
+
+    .error-container h1 {
+        font-size: 26px;
+    }
+
+    .error-container h2 {
+        font-size: 17px;
+    }
+
+    .error-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 45px;
+    }
+
+    .error-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="auth-error">
+
+    <div class="error-container">
+
+        <div class="error-icon">
+            !
+        </div>
+
+        <div class="error-code">
+            ERROR 403
+        </div>
+
+        <h1>Authorization Error</h1>
+
+        <h2>Access Denied!</h2>
+
+        <p>
+            You are not an authorized user to access this page.
+            Please login with a valid account to continue.
+            If you think this is a mistake, contact your administrator.
+        </p>
+
+        <a href="login" class="error-btn">
+            <span>←</span>
+            <span>Go to Login</span>
+        </a>
+
+        <div class="error-footer">
+            © 2026 Bright Future Institute. All Rights Reserved.
+        </div>
+
+    </div>
+
+</div>
+
+

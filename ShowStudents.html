@@ -1,0 +1,316 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+
+/* Main Page */
+.students-page {
+    min-height: 85vh;
+    background: #f4f6fb;
+    padding: 40px 5%;
+}
+
+/* Heading */
+.students-heading {
+    border-left: 5px solid #2459c7;
+    padding-left: 18px;
+    margin-bottom: 30px;
+}
+
+.students-heading h1 {
+    color: #0b2545;
+    font-size: 29px;
+    font-weight: 850;
+    margin-bottom: 7px;
+}
+
+.students-heading p {
+    color: #8994a5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Top Information */
+.students-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.students-top h3 {
+    color: #18345a;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.student-count {
+    background: #e5edff;
+    color: #2459c7;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* Table */
+.students-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.students-table thead {
+    background: #0b2545;
+    color: white;
+}
+
+.students-table th {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .4px;
+}
+
+.students-table td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #edf0f5;
+    color: #40536d;
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.students-table tbody tr {
+    transition: .2s;
+}
+
+.students-table tbody tr:hover {
+    background: #f3f7ff;
+}
+
+.students-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Serial Number */
+.serial-number {
+    color: #2459c7;
+    font-weight: 800;
+}
+
+/* Student Name */
+.student-name {
+    color: #0b2545;
+    font-weight: 750;
+}
+
+/* Roll Badge */
+.roll-badge {
+    display: inline-block;
+    background: #edf3ff;
+    color: #2459c7;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* View Button */
+.view-student-btn {
+    display: inline-block;
+    border: none;
+    background: #2459c7;
+    color: white;
+    padding: 9px 19px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.view-student-btn:hover {
+    background: #0b2545;
+    transform: translateY(-2px);
+}
+
+/* Empty Message */
+.empty-students {
+    text-align: center;
+    padding: 55px 20px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.empty-students i {
+    font-size: 48px;
+    color: #8ba7d8;
+}
+
+.empty-students h3 {
+    color: #0b2545;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.empty-students p {
+    color: #8994a5;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+
+    .students-page {
+        padding: 25px 12px;
+    }
+
+    .students-heading h1 {
+        font-size: 23px;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 13px 12px;
+    }
+
+    .students-top h3 {
+        font-size: 17px;
+    }
+}
+
+</style>
+
+
+<div class="students-page">
+
+    <!-- Heading -->
+    <div class="students-heading">
+
+        <h1>
+            <i class="bi bi-people-fill"></i>
+            Students Directory
+        </h1>
+
+        <p>
+            Bright Future Teaching Institute / Manage Registered Students
+        </p>
+
+    </div>
+
+
+    {% if record %}
+
+    <!-- Top Information -->
+    <div class="students-top">
+
+        <h3>
+            <i class="bi bi-list-ul"></i>
+            Registered Students
+        </h3>
+
+        <span class="student-count">
+            <i class="bi bi-people-fill"></i>
+            Total Students : {{ record|length }}
+        </span>
+
+    </div>
+
+
+    <!-- Students Table -->
+    <div class="students-table-wrapper">
+
+        <table class="students-table">
+
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for d in record %}
+
+                <tr>
+
+                    <td>
+                        <span class="serial-number">
+                            {{ loop.index }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="student-name">
+                            <i class="bi bi-person-circle"></i>
+                            {{ d[0] }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="roll-badge">
+                            {{ d[1] }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <form method="post" action="view_student">
+
+                            <input type="hidden" name="H1" value="{{ d[5] }}"/>
+
+                            <button type="submit" class="view-student-btn">
+                                <i class="bi bi-eye-fill"></i>
+                                View Details
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% elif msg %}
+
+    <!-- No Students Message -->
+    <div class="empty-students">
+
+        <i class="bi bi-person-exclamation"></i>
+
+        <h3>No Students Found</h3>
+
+        <p>{{ msg }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

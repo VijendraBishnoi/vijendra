@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin Block{% endblock %}</title>
+
+    <link href="../static/slate/bootstrap.css" rel="stylesheet" type="text/css"/>
+    <script src="../static/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+
+    <style>
+        :root {
+            --navy: #0b2545;
+            --navy-2: #13315c;
+            --blue: #2f6fed;
+            --blue-dark: #2459c7;
+            --blue-soft: #e8f0fe;
+            --bg: #f4f6fa;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e3e8ef;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg) !important;
+            color: var(--text) !important;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .admin-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: var(--navy) !important;
+            box-shadow: 0 2px 8px rgba(11, 37, 69, .25);
+            padding-block: .55rem;
+        }
+
+        .admin-nav .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff;
+            letter-spacing: .2px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .admin-nav .navbar-nav { gap: .15rem; }
+
+        .admin-nav .nav-link {
+            color: rgba(255, 255, 255, .72);
+            font-weight: 500;
+            font-size: .95rem;
+            padding: .55rem .9rem !important;
+            border-radius: 6px;
+            transition: color .15s, background-color .15s;
+        }
+
+        .admin-nav .nav-link:hover,
+        .admin-nav .nav-link.show {
+            color: #fff;
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .admin-nav .nav-link.active {
+            color: #fff;
+            background: var(--navy-2);
+            box-shadow: inset 0 -3px 0 var(--blue);
+        }
+
+        .admin-nav .navbar-toggler { border-color: rgba(255, 255, 255, .3); }
+
+        /* Dropdown */
+        .admin-nav .dropdown-menu {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: .4rem;
+            min-width: 11rem;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, .15);
+        }
+
+        .admin-nav .dropdown-item {
+            color: var(--text);
+            font-size: .93rem;
+            border-radius: 6px;
+            padding: .5rem .8rem;
+        }
+
+        .admin-nav .dropdown-item:hover {
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        /* Desktop par hover se dropdown khule */
+        @media (min-width: 992px) {
+            .admin-nav .dropdown:hover > .dropdown-menu { display: block; margin-top: 0; }
+        }
+
+        /* Logout */
+        .admin-nav .nav-logout {
+            color: #fff;
+            background: var(--danger);
+            font-weight: 600;
+        }
+        .admin-nav .nav-logout:hover {
+            background: #b02a37;
+            color: #fff;
+        }
+        @media (max-width: 991.98px) {
+            .admin-nav .nav-logout { margin-top: .5rem; display: inline-block; }
+        }
+
+        /* ===== PAGE CONTENT ===== */
+        .page-wrap {
+            flex: 1 0 auto;
+            width: 100%;
+            max-width: 1280px;
+            margin-inline: auto;
+            padding: 2rem 1.25rem 3rem;
+            min-height: 500px;
+        }
+
+        .page-wrap h1, .page-wrap h2, .page-wrap h3,
+        .page-wrap h4, .page-wrap h5, .page-wrap h6 {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .page-wrap a:not(.btn) { color: var(--blue); }
+        .page-wrap a:not(.btn):hover { color: var(--blue-dark); }
+
+        /* Cards */
+        .page-wrap .card {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+        }
+
+        /* Tables */
+        .page-wrap .table {
+            --bs-table-bg: var(--surface);
+            --bs-table-color: var(--text);
+            --bs-table-striped-bg: #f8fafc;
+            --bs-table-hover-bg: var(--blue-soft);
+            --bs-table-border-color: var(--border);
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+        .page-wrap .table thead th {
+            background: #eef2f7;
+            color: var(--navy);
+            font-size: .88rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+            padding-block: .8rem;
+        }
+        .page-wrap .table td { padding-block: .75rem; vertical-align: middle; }
+
+        /* Forms */
+        .page-wrap .form-label { font-weight: 600; color: var(--text); font-size: .9rem; }
+        .page-wrap .form-control,
+        .page-wrap .form-select {
+            background-color: #fff;
+            color: var(--text);
+            border: 1px solid #cfd8e3;
+            border-radius: 8px;
+            padding: .55rem .8rem;
+        }
+        .page-wrap .form-control::placeholder { color: #9aa5b5; }
+        .page-wrap .form-control:focus,
+        .page-wrap .form-select:focus {
+            background-color: #fff;
+            color: var(--text);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 .2rem rgba(47, 111, 237, .18);
+        }
+
+        /* Buttons */
+        .page-wrap .btn { border-radius: 8px; font-weight: 600; padding: .5rem 1.1rem; }
+        .page-wrap .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+        .page-wrap .btn-primary:hover,
+        .page-wrap .btn-primary:focus-visible {
+            background: var(--blue-dark);
+            border-color: var(--blue-dark);
+        }
+
+        /* Footer */
+
+/* ===== PROFESSIONAL FOOTER ===== */
+.admin-footer {
+    background: linear-gradient(135deg, #0b2545, #13315c);
+    color: #ffffff;
+    padding: 22px 20px;
+    text-align: center;
+    margin-top: auto;
+    border-top: 3px solid #2f6fed;
+}
+
+.footer-content {
+    max-width: 1280px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-brand {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.footer-brand span {
+    color: #60a5fa;
+}
+
+.footer-text {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 5px 0 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.footer-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #60a5fa;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 18px;
+    padding-top: 15px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .admin-footer {
+        padding: 22px 14px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        gap: 14px;
+    }
+}
+
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+{% set path = request.path %}
+
+<nav class="navbar navbar-expand-lg admin-nav" data-bs-theme="dark">
+  <div class="container-fluid px-lg-4">
+    <a class="navbar-brand" href="adminhome">
+      <span class="brand-mark">BF</span> Admin Block
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarColor01">
+      <ul class="navbar-nav me-auto mt-3 mt-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link {% if 'adminhome' in path %}active{% endif %}" href="adminhome">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if 'show_students_admin' in path %}active{% endif %}" href="show_students_admin">Show Students</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if 'admin_reg' in path or 'show_admins' in path %}active{% endif %}" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Admin</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="admin_reg">Reg.</a>
+            <a class="dropdown-item" href="show_admins">Show</a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if 'accountant_reg' in path or 'show_accountants' in path %}active{% endif %}" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Accountant</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="accountant_reg">Reg.</a>
+            <a class="dropdown-item" href="show_accountants">Show</a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if 'mastercourse' in path %}active{% endif %}" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">MasterCourse</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="mastercourse_reg">Reg.</a>
+            <a class="dropdown-item" href="show_mastercourse">Show</a>
+          </div>
+        </li>
+
+      </ul>
+
+      <a class="nav-link nav-logout" href="logout">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-wrap">
+  {% block m1 %}
+  {% endblock %}
+</main>
+
+
+<footer class="admin-footer">
+
+    <div class="footer-content">
+
+        <div>
+            <div class="footer-brand">
+                <span> A </span> Admin Area
+            </div>
+            <p class="footer-text">
+                Secure &amp; Simple Administration
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="adminhome">Home</a>
+            <a href="show_students_admin">Students</a>
+            <a href="show_admins">Admins</a>
+            <a href="logout">Logout</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        &copy; {{ 2026 }} Admin Panel. All Rights Reserved.
+        <br>
+        Designed for efficient administration.
+    </div>
+
+</footer>
+
+
+</body>
+</html>

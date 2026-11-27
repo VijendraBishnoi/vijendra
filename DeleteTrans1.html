@@ -1,0 +1,253 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .tdr-page {
+        min-height: 75vh;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f7fa;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .tdr-layout {
+        width: 100%;
+        max-width: 1050px;
+        min-height: 430px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(16, 39, 71, 0.12);
+    }
+
+    /* Left information panel */
+    .tdr-sidebar {
+        background: linear-gradient(145deg, #102747, #176b78);
+        color: #ffffff;
+        padding: 45px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .tdr-icon {
+        width: 76px;
+        height: 76px;
+        border: 2px solid rgba(255,255,255,0.65);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        margin-bottom: 27px;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .tdr-sidebar h2 {
+        color: #ffffff;
+        font-size: 29px;
+        line-height: 1.4;
+        margin: 0 0 15px;
+    }
+
+    .tdr-sidebar p {
+        color: #e0f2f4;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0 0 25px;
+    }
+
+    .tdr-note {
+        border-top: 1px solid rgba(255,255,255,0.25);
+        padding-top: 20px;
+        color: #d4ebee;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* Right result panel */
+    .tdr-content {
+        padding: 48px 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .tdr-label {
+        color: #117f7b;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .tdr-content h1 {
+        color: #102747;
+        font-size: 30px;
+        line-height: 1.4;
+        margin: 0 0 17px;
+    }
+
+    .tdr-divider {
+        width: 65px;
+        height: 4px;
+        background: #159b96;
+        border-radius: 5px;
+        margin-bottom: 25px;
+    }
+
+    .tdr-status-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e8f6f5;
+        color: #117f7b;
+        font-size: 29px;
+        margin-bottom: 18px;
+    }
+
+    .tdr-message {
+        color: #536477;
+        font-size: 16px;
+        line-height: 1.8;
+        margin: 0 0 28px;
+        overflow-wrap: anywhere;
+    }
+
+    .tdr-form {
+        width: 100%;
+    }
+
+    .tdr-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 25px;
+        border: none;
+        border-radius: 9px;
+        background: #117f7b;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s ease;
+        box-shadow: 0 7px 18px rgba(17,127,123,0.2);
+    }
+
+    .tdr-button:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(17,127,123,0.25);
+    }
+
+    .tdr-button span {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    @media (max-width: 700px) {
+        .tdr-page {
+            padding: 20px 12px;
+        }
+
+        .tdr-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .tdr-sidebar {
+            padding: 30px 25px;
+        }
+
+        .tdr-icon {
+            width: 62px;
+            height: 62px;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .tdr-sidebar h2 {
+            font-size: 25px;
+        }
+
+        .tdr-content {
+            padding: 35px 25px;
+        }
+
+        .tdr-content h1 {
+            font-size: 26px;
+        }
+
+        .tdr-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="tdr-page">
+    <div class="tdr-layout">
+
+        <!-- Left information section -->
+        <div class="tdr-sidebar">
+            <div class="tdr-icon">₹</div>
+
+            <h2>Transaction Management</h2>
+
+            <p>
+                Manage student payment records from one place.
+                Check the deletion status and continue to the
+                student's details page.
+            </p>
+
+            <div class="tdr-note">
+                <strong>Admin Panel</strong><br>
+                Keep student transaction records organized
+                and review the result before continuing.
+            </div>
+        </div>
+
+        <!-- Right result section -->
+        <div class="tdr-content">
+
+            <div class="tdr-label">Admin Dashboard</div>
+
+            <h1>Transaction Deletion</h1>
+
+            <div class="tdr-divider"></div>
+
+            {% if msg %}
+
+                <div class="tdr-status-icon">✓</div>
+
+                <p class="tdr-message">{{ msg }}</p>
+
+                <form method="post"
+                      action="view_student_admin"
+                      class="tdr-form">
+
+                    <input type="hidden" name="H1" value="{{ email }}" />
+
+                    <button type="submit" class="tdr-button">
+                        Continue <span>→</span>
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

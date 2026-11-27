@@ -1,0 +1,342 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .dt-page {
+        min-height: 75vh;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f7fa;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .dt-layout {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(16, 39, 71, 0.12);
+    }
+
+    /* Left information panel */
+    .dt-sidebar {
+        background: linear-gradient(145deg, #102747, #176b78);
+        padding: 45px 32px;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .dt-warning {
+        width: 76px;
+        height: 76px;
+        border: 2px solid #ef4444;
+        color: #ef4444;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 43px;
+        font-weight: bold;
+        margin-bottom: 27px;
+        background: rgba(239, 68, 68, 0.08);
+    }
+
+    .dt-sidebar h2 {
+        color: #ffffff;
+        font-size: 29px;
+        line-height: 1.4;
+        margin: 0 0 15px;
+    }
+
+    .dt-sidebar p {
+        color: #e0f2f4;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0 0 25px;
+    }
+
+    .dt-note {
+        border-top: 1px solid rgba(255,255,255,0.25);
+        padding-top: 20px;
+        color: #d4ebee;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* Right details section */
+    .dt-content {
+        padding: 40px 42px;
+    }
+
+    .dt-label {
+        color: #117f7b;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .dt-content h1 {
+        color: #102747;
+        font-size: 29px;
+        line-height: 1.4;
+        margin: 0 0 12px;
+    }
+
+    .dt-subtitle {
+        color: #718096;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 25px;
+    }
+
+    .dt-divider {
+        height: 4px;
+        width: 60px;
+        background: #159b96;
+        border-radius: 5px;
+        margin-bottom: 25px;
+    }
+
+    .dt-student {
+        padding-bottom: 20px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #e4ebf1;
+    }
+
+    .dt-small-label {
+        display: block;
+        color: #718096;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 7px;
+    }
+
+    .dt-student h3 {
+        color: #102747;
+        font-size: 17px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .dt-row {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .dt-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .dt-row strong {
+        color: #536477;
+        font-weight: 600;
+    }
+
+    .dt-row span {
+        color: #102747;
+        overflow-wrap: anywhere;
+    }
+
+    .dt-actions {
+        margin-top: 27px;
+    }
+
+    .dt-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .dt-delete:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+    }
+
+    .dt-delete span {
+        font-size: 19px;
+    }
+
+    .dt-message {
+        margin-top: 20px;
+        padding: 14px 16px;
+        background: #e8f6f5;
+        border-left: 4px solid #159b96;
+        border-radius: 6px;
+        color: #145c59;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 800px) {
+        .dt-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .dt-sidebar {
+            padding: 30px 25px;
+        }
+
+        .dt-warning {
+            width: 62px;
+            height: 62px;
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .dt-sidebar h2 {
+            font-size: 25px;
+        }
+
+        .dt-content {
+            padding: 32px 25px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .dt-page {
+            padding: 18px 10px;
+        }
+
+        .dt-content h1 {
+            font-size: 25px;
+        }
+
+        .dt-row {
+            grid-template-columns: 1fr;
+            gap: 4px;
+            padding: 12px 0;
+        }
+
+        .dt-delete {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="dt-page">
+    <div class="dt-layout">
+
+        <!-- Left Warning Panel -->
+        <div class="dt-sidebar">
+            <div class="dt-warning">!</div>
+
+            <h2>Delete Transaction</h2>
+
+            <p>
+                You are about to delete a student's payment
+                transaction. Please review all the details
+                carefully before proceeding.
+            </p>
+
+            <div class="dt-note">
+                <strong>Important Notice</strong><br>
+                Deleting a transaction may affect the
+                student's payment history. Make sure you
+                have selected the correct record.
+            </div>
+        </div>
+
+        <!-- Right Transaction Details -->
+        <div class="dt-content">
+
+            <div class="dt-label">Admin Dashboard</div>
+
+            <h1>Transaction Details</h1>
+
+            <p class="dt-subtitle">
+                Review the payment information before confirming deletion.
+            </p>
+
+            <div class="dt-divider"></div>
+
+            {% if record %}
+
+            <div class="dt-student">
+                <span class="dt-small-label">Student ID / Email</span>
+                <h3>{{ record[1] }}</h3>
+            </div>
+
+            <div class="dt-row">
+                <strong>Course</strong>
+                <span>{{ record[2] }}</span>
+            </div>
+
+            <div class="dt-row">
+                <strong>Student Course ID</strong>
+                <span>{{ record[3] }}</span>
+            </div>
+
+            <div class="dt-row">
+                <strong>Amount</strong>
+                <span>₹ {{ record[4] }}</span>
+            </div>
+
+            <div class="dt-row">
+                <strong>Payment Method</strong>
+                <span>{{ record[5] }}</span>
+            </div>
+
+            <div class="dt-row">
+                <strong>Deposit Date</strong>
+                <span>{{ record[6] }}</span>
+            </div>
+
+            <div class="dt-row">
+                <strong>Remark</strong>
+                <span>{{ record[7] if record[7] else 'No remark' }}</span>
+            </div>
+
+            <form onsubmit="return confirm('Do you really want to delete this transaction?')"
+                  method="post"
+                  action="delete_trans1"
+                  class="dt-actions">
+
+                <input type="hidden" name="email" value="{{ email }}" />
+                <input type="hidden" name="tno" value="{{ record[0] }}" />
+
+                <button type="submit" class="dt-delete">
+                    Confirm Delete <span>→</span>
+                </button>
+            </form>
+
+            {% endif %}
+
+            {% if msg %}
+                <div class="dt-message">{{ msg }}</div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

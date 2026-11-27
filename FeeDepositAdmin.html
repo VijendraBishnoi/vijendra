@@ -1,0 +1,414 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .fee-page {
+        min-height: 78vh;
+        padding: 40px 20px;
+        background: #f4f7fb;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fee-layout {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 16px 45px rgba(20, 40, 75, 0.10);
+    }
+
+    /* Left information panel */
+    .fee-sidebar {
+        background: linear-gradient(150deg, #102747, #176b78);
+        padding: 45px 35px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .fee-sidebar::after {
+        content: "₹";
+        position: absolute;
+        right: -10px;
+        bottom: 55px;
+        font-size: 220px;
+        line-height: 1;
+        color: rgba(255,255,255,0.055);
+        font-weight: 800;
+        pointer-events: none;
+    }
+
+    .fee-brand {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #a9e8e2;
+        font-weight: 800;
+        margin-bottom: 45px;
+    }
+
+    .fee-sidebar h2 {
+        font-size: clamp(28px, 3vw, 39px);
+        line-height: 1.25;
+        margin: 0 0 18px;
+        font-weight: 750;
+    }
+
+    .fee-sidebar p {
+        color: #d7e8ef;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .fee-side-bottom {
+        margin-top: 55px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        color: #c8e5e9;
+        font-size: 12px;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Right form area */
+    .fee-main {
+        padding: 42px 40px;
+    }
+
+    .fee-eyebrow {
+        font-size: 12px;
+        color: #128477;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .fee-main h1 {
+        font-size: clamp(27px, 3vw, 35px);
+        color: #172b49;
+        margin: 0 0 10px;
+        font-weight: 750;
+    }
+
+    .fee-subtitle {
+        color: #7b879a;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 30px;
+    }
+
+    .fee-field {
+        margin-bottom: 20px;
+    }
+
+    .fee-field label {
+        display: block;
+        color: #33445e;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .fee-field input,
+    .fee-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #dce3ec;
+        border-radius: 8px;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        color: #243651;
+        background: #fff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .fee-field input:focus,
+    .fee-field textarea:focus {
+        border-color: #168d8b;
+        box-shadow: 0 0 0 3px rgba(22,141,139,0.10);
+    }
+
+    .fee-field input[readonly] {
+        background: #f3f6fa;
+        color: #5d6b80;
+        cursor: default;
+    }
+
+    .fee-field input::placeholder,
+    .fee-field textarea::placeholder {
+        color: #a1aaba;
+    }
+
+    .fee-field textarea {
+        min-height: 85px;
+        resize: vertical;
+    }
+
+    .fee-field .fee-amount {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    .fee-submit {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: white;
+        font-size: 15px;
+        font-weight: 750;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .fee-submit:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+    }
+
+    .fee-submit span {
+        font-size: 20px;
+    }
+
+    .fee-note {
+        color: #8a95a7;
+        font-size: 12px;
+        text-align: center;
+        margin: 16px 0 0;
+        line-height: 1.6;
+    }
+
+    /* Result message */
+    .fee-result {
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .fee-result-icon {
+        width: 66px;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e5f7ef;
+        color: #168654;
+        font-size: 34px;
+        font-weight: bold;
+        border-radius: 50%;
+        margin-bottom: 25px;
+    }
+
+    .fee-result h2 {
+        color: #172b49;
+        font-size: 30px;
+        margin: 0 0 14px;
+    }
+
+    .fee-result p {
+        color: #66748a;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .fee-back {
+        color: #117f7b;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .fee-back:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+        .fee-page {
+            padding: 20px 12px;
+        }
+
+        .fee-layout {
+            grid-template-columns: 1fr;
+            border-radius: 14px;
+        }
+
+        .fee-sidebar {
+            padding: 28px 24px;
+        }
+
+        .fee-brand {
+            margin-bottom: 25px;
+        }
+
+        .fee-sidebar h2 {
+            font-size: 29px;
+        }
+
+        .fee-side-bottom {
+            margin-top: 28px;
+        }
+
+        .fee-main {
+            padding: 30px 23px;
+        }
+
+        .fee-main h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<div class="fee-page">
+    <div class="fee-layout">
+
+        <!-- Left information section -->
+        <section class="fee-sidebar">
+            <div>
+                <div class="fee-brand">BRIGHT FUTURE</div>
+
+                <h2>Student Fee<br>Management</h2>
+
+                <p>
+                    Record student fee payments accurately and keep
+                    every course transaction organised.
+                </p>
+            </div>
+
+            <div class="fee-side-bottom">
+                TEACHING INSTITUTE · FEE PORTAL
+            </div>
+        </section>
+
+        <!-- Right form section -->
+        <section class="fee-main">
+
+            {% if course %}
+
+                <div class="fee-eyebrow">Payment Entry</div>
+                <h1>Deposit Fee</h1>
+
+                <p class="fee-subtitle">
+                    Enter the payment details below to record the fee deposit.
+                </p>
+
+                <form method="post"
+                      action="fee_deposit_admin1">
+
+                    <div class="fee-field">
+                        <label for="fee-email">Student Email</label>
+                        <input
+                            id="fee-email"
+                            type="text"
+                            name="T1"
+                            value="{{ email }}"
+                            readonly
+                        />
+                    </div>
+
+                    <div class="fee-field">
+                        <label for="fee-course">Course Name</label>
+                        <input
+                            id="fee-course"
+                            type="text"
+                            name="T2"
+                            value="{{ course }}"
+                            readonly
+                        />
+                    </div>
+
+                    <div class="fee-field">
+                        <label for="fee-cid">Course ID</label>
+                        <input
+                            id="fee-cid"
+                            type="text"
+                            name="cid"
+                            value="{{ cid }}"
+                            readonly
+                        />
+                    </div>
+
+                    <div class="fee-field">
+                        <label for="fee-amount">Amount (₹)</label>
+                        <input
+                            class="fee-amount"
+                            id="fee-amount"
+                            type="number"
+                            name="T3"
+                            min="0"
+                            step="100"
+                            placeholder="Enter deposit amount"
+                            required
+                        />
+                    </div>
+
+                    <div class="fee-field">
+                        <label for="fee-method">Payment Method</label>
+                        <input
+                            id="fee-method"
+                            type="text"
+                            name="T4"
+                            placeholder="e.g. Cash, UPI, Bank Transfer"
+                            required
+                        />
+                    </div>
+
+                    <div class="fee-field">
+                        <label for="fee-remark">Remark</label>
+                        <textarea
+                            id="fee-remark"
+                            name="T5"
+                            placeholder="Enter payment note (optional)"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="fee-submit">
+                        Confirm Deposit <span>→</span>
+                    </button>
+
+                    <p class="fee-note">
+                        Please verify the amount and payment method before submitting.
+                    </p>
+
+                </form>
+
+            {% elif msg %}
+
+                <div class="fee-result">
+                    <div class="fee-result-icon">✓</div>
+
+                    <div class="fee-eyebrow">Payment Update</div>
+                    <h2>Deposit Fee</h2>
+
+                    <p>{{ msg }}</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+    </div>
+</div>
+
+{% endblock %}

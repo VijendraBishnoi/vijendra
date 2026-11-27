@@ -1,0 +1,347 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+.mc-page {
+    min-height: 75vh;
+    padding: 35px 18px;
+    background: #f2f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.mc-container {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(16, 39, 71, 0.12);
+}
+
+/* Left Panel */
+.mc-left {
+    background: linear-gradient(145deg, #102747, #174b65);
+    color: white;
+    padding: 42px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mc-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 212, 191, 0.15);
+    border: 1px solid rgba(94, 234, 212, 0.5);
+    border-radius: 18px;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.mc-left h2 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 15px;
+}
+
+.mc-left p {
+    color: #d4e4ef;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.mc-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+    color: #e7f5f8;
+    font-size: 14px;
+}
+
+.mc-check {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #14b8a6;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Right Form */
+.mc-right {
+    padding: 40px 35px;
+}
+
+.mc-heading {
+    margin-bottom: 28px;
+}
+
+.mc-heading span {
+    color: #0d9488;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mc-heading h1 {
+    color: #102747;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 9px 0;
+}
+
+.mc-heading p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Form Fields */
+.mc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.mc-field label {
+    display: block;
+    color: #263b53;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.mc-field input,
+.mc-field textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d9e2ec;
+    border-radius: 9px;
+    background: #f9fbfd;
+    color: #102747;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: 0.2s;
+}
+
+.mc-field input:focus,
+.mc-field textarea:focus {
+    border-color: #0d9488;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.mc-field input::placeholder,
+.mc-field textarea::placeholder {
+    color: #9aa8b8;
+}
+
+.mc-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.mc-register {
+    width: 100%;
+    padding: 14px;
+    margin-top: 3px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #0d9488, #0f766e);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.mc-register:hover {
+    background: #102747;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(16, 39, 71, 0.17);
+}
+
+/* Result Message */
+.mc-result {
+    max-width: 950px;
+    margin: 18px auto 0;
+    padding: 14px 18px;
+    border-left: 4px solid #0d9488;
+    border-radius: 7px;
+    background: #e5f7f4;
+    color: #115e59;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .mc-page {
+        padding: 20px 12px;
+    }
+
+    .mc-container {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-left {
+        padding: 28px 24px;
+    }
+
+    .mc-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 29px;
+        margin-bottom: 17px;
+    }
+
+    .mc-left h2 {
+        font-size: 25px;
+    }
+
+    .mc-left p {
+        margin-bottom: 10px;
+    }
+
+    .mc-feature {
+        margin: 10px 0;
+    }
+
+    .mc-right {
+        padding: 28px 22px;
+    }
+
+    .mc-heading h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .mc-right {
+        padding: 24px 17px;
+    }
+
+    .mc-left {
+        padding: 25px 19px;
+    }
+}
+</style>
+
+<div class="mc-page">
+
+    <div class="mc-container">
+
+        <!-- Left Information Panel -->
+        <div class="mc-left">
+
+            <div class="mc-icon">🎓</div>
+
+            <h2>Mastercourse<br>Management</h2>
+
+            <p>
+                Add and manage your master courses.
+                Maintain course duration, fee details
+                and important remarks in one place.
+            </p>
+
+            <div class="mc-feature">
+                <span class="mc-check">✓</span>
+                <span>Easy course registration</span>
+            </div>
+
+            <div class="mc-feature">
+                <span class="mc-check">✓</span>
+                <span>Organized fee and duration details</span>
+            </div>
+
+            <div class="mc-feature">
+                <span class="mc-check">✓</span>
+                <span>Simple course management</span>
+            </div>
+
+        </div>
+
+        <!-- Right Registration Form -->
+        <div class="mc-right">
+
+            <div class="mc-heading">
+                <span>Course Management</span>
+                <h1>Register Course</h1>
+                <p>Enter the details to register a new course.</p>
+            </div>
+
+            <form method="post"
+                  action="mastercourse_reg"
+                  class="mc-form">
+
+                <div class="mc-field">
+                    <label for="txt1">Course Name</label>
+                    <input type="text"
+                           name="T1"
+                           id="txt1"
+                           placeholder="e.g. Bachelor of Computer Applications"
+                           required>
+                </div>
+
+                <div class="mc-field">
+                    <label for="txt2">Course Duration</label>
+                    <input type="text"
+                           name="T2"
+                           id="txt2"
+                           placeholder="e.g. 3 Years"
+                           required>
+                </div>
+
+                <div class="mc-field">
+                    <label for="txt3">Course Fee (₹)</label>
+                    <input type="number"
+                           name="T3"
+                           id="txt3"
+                           placeholder="Enter course fee"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="mc-field">
+                    <label for="txt4">Remark</label>
+                    <textarea name="T4"
+                              id="txt4"
+                              placeholder="Enter any additional details (optional)"></textarea>
+                </div>
+
+                <button type="submit" class="mc-register">
+                    + Register Course
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if result %}
+        <div class="mc-result">
+            {{ result }}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

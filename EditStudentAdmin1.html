@@ -1,0 +1,573 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+/* ===== Bright Future - Unique Result Experience ===== */
+
+.bf-result-page,
+.bf-result-page * {
+    box-sizing: border-box;
+}
+
+.bf-result-page {
+    min-height: 82vh;
+    padding: 45px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7ff;
+}
+
+/* Background decoration */
+
+.bf-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(1px);
+}
+
+.bf-orb-one {
+    width: 340px;
+    height: 340px;
+    top: -130px;
+    left: -100px;
+    background: linear-gradient(135deg, #dce8ff, #eff3ff);
+}
+
+.bf-orb-two {
+    width: 280px;
+    height: 280px;
+    bottom: -100px;
+    right: -70px;
+    background: linear-gradient(135deg, #e5ddff, #f4efff);
+}
+
+.bf-result-wrap {
+    width: 100%;
+    max-width: 1050px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Top brand */
+
+.bf-result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.bf-result-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bf-result-brand-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: linear-gradient(145deg, #102747, #3977f5);
+    border-radius: 17px;
+    box-shadow: 0 9px 22px rgba(36, 89, 199, .23);
+    font-size: 25px;
+}
+
+.bf-result-brand h1 {
+    color: #102747;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 850;
+    margin: 0 0 4px;
+}
+
+.bf-result-brand p {
+    color: #8490a6;
+    font-size: 12px;
+    margin: 0;
+}
+
+.bf-result-top-badge {
+    padding: 10px 15px;
+    border: 1px solid #dce5fa;
+    border-radius: 30px;
+    color: #2459c7;
+    background: rgba(255,255,255,.8);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+/* Main stage */
+
+.bf-result-stage {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    min-height: 440px;
+    overflow: hidden;
+    border: 1px solid rgba(218, 226, 244, .9);
+    border-radius: 28px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 28px 80px rgba(25, 47, 94, .12);
+    backdrop-filter: blur(16px);
+}
+
+/* Left visual section */
+
+.bf-result-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 40px 30px;
+    color: white;
+    text-align: center;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(111, 159, 255, .35), transparent 35%),
+        linear-gradient(145deg, #0b2545, #17458f 65%, #2f6fed);
+}
+
+.bf-result-visual::before,
+.bf-result-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bf-result-visual::before {
+    width: 330px;
+    height: 330px;
+}
+
+.bf-result-visual::after {
+    width: 430px;
+    height: 430px;
+}
+
+.bf-visual-label {
+    position: relative;
+    z-index: 1;
+    padding: 8px 13px;
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 30px;
+    color: #e0eaff;
+    background: rgba(255,255,255,.09);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Unique circular graphic */
+
+.bf-success-art {
+    position: relative;
+    z-index: 1;
+    width: 185px;
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0 25px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    box-shadow:
+        inset 0 0 35px rgba(255,255,255,.08),
+        0 20px 45px rgba(0,0,0,.12);
+}
+
+.bf-success-inner {
+    width: 128px;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 38px;
+    background: linear-gradient(145deg, #ffffff, #dbe7ff);
+    box-shadow: 0 14px 30px rgba(0,0,0,.17);
+    color: #2459c7;
+    font-size: 57px;
+    transform: rotate(-7deg);
+    animation: bf-float 3s ease-in-out infinite;
+}
+
+@keyframes bf-float {
+    0%, 100% { transform: translateY(0) rotate(-7deg); }
+    50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+.bf-result-visual h2 {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 850;
+    margin: 0 0 10px;
+}
+
+.bf-result-visual p {
+    position: relative;
+    z-index: 1;
+    max-width: 270px;
+    color: #d2e0ff;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Right content section */
+
+.bf-result-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 42px 38px;
+    min-width: 0;
+}
+
+.bf-content-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #4775d6;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.bf-content-kicker span {
+    width: 27px;
+    height: 2px;
+    border-radius: 5px;
+    background: #4775d6;
+}
+
+.bf-result-content h3 {
+    color: #122847;
+    font-size: clamp(27px, 3vw, 35px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    font-weight: 850;
+    margin: 0 0 15px;
+}
+
+.bf-result-content .bf-subtitle {
+    color: #7b879c;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 25px;
+}
+
+/* Message panel */
+
+.bf-message-panel {
+    position: relative;
+    padding: 18px 18px 18px 21px;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+    border: 1px solid #dfe8fb;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #f2f6ff, #fafbff);
+    color: #344e78;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.bf-message-panel::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    bottom: 13px;
+    left: 0;
+    width: 4px;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(#3977f5, #8b70f5);
+}
+
+.bf-message-heading {
+    display: block;
+    color: #2459c7;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+/* Continue button */
+
+.bf-result-continue-form {
+    width: 100%;
+}
+
+.bf-result-continue {
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 9px 8px 20px;
+    border: none;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(110deg, #2459c7, #3977f5);
+    box-shadow: 0 12px 25px rgba(47, 96, 211, .22);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.bf-result-continue:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 30px rgba(47, 96, 211, .30);
+}
+
+.bf-continue-arrow {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.17);
+    font-size: 22px;
+    transition: transform .25s ease;
+}
+
+.bf-result-continue:hover .bf-continue-arrow {
+    transform: translateX(3px);
+}
+
+.bf-result-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8a96aa;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+/* Footer */
+
+.bf-result-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 4px 0;
+    color: #8994a8;
+    font-size: 11px;
+}
+
+.bf-result-footer strong {
+    color: #2459c7;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .bf-result-page {
+        padding: 30px 13px;
+    }
+
+    .bf-result-stage {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+    }
+
+    .bf-result-visual {
+        padding: 28px 20px 30px;
+    }
+
+    .bf-success-art {
+        width: 135px;
+        height: 135px;
+        margin: 20px 0;
+    }
+
+    .bf-success-inner {
+        width: 95px;
+        height: 95px;
+        border-radius: 29px;
+        font-size: 43px;
+    }
+
+    .bf-result-visual h2 {
+        font-size: 23px;
+    }
+
+    .bf-result-content {
+        padding: 30px 23px;
+    }
+
+    .bf-result-content h3 {
+        font-size: 29px;
+    }
+
+    .bf-result-top {
+        align-items: flex-start;
+    }
+
+    .bf-result-top-badge {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .bf-result-brand {
+        gap: 10px;
+    }
+
+    .bf-result-brand-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .bf-result-brand h1 {
+        font-size: 17px;
+    }
+
+    .bf-result-brand p {
+        font-size: 11px;
+    }
+
+    .bf-result-content {
+        padding: 25px 18px;
+    }
+
+    .bf-result-content h3 {
+        font-size: 26px;
+    }
+
+    .bf-result-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+}
+</style>
+
+<div class="bf-result-page">
+
+    <div class="bf-orb bf-orb-one"></div>
+    <div class="bf-orb bf-orb-two"></div>
+
+    <div class="bf-result-wrap">
+
+        <!-- Institute Header -->
+        <div class="bf-result-top">
+            <div class="bf-result-brand">
+                <div class="bf-result-brand-icon">🎓</div>
+                <div>
+                    <h1>Bright Future Teaching Institute</h1>
+                    <p>Student Management Portal</p>
+                </div>
+            </div>
+
+            <div class="bf-result-top-badge">
+                ✦ ADMINISTRATION
+            </div>
+        </div>
+
+        <!-- Main Unique Layout -->
+        <div class="bf-result-stage">
+
+            <!-- Left Visual -->
+            <section class="bf-result-visual">
+
+                <span class="bf-visual-label">Student Records</span>
+
+                <div class="bf-success-art">
+                    <div class="bf-success-inner">📋</div>
+                </div>
+
+                <h2>One Step Forward!</h2>
+
+                <p>
+                    Keep every student record organized,
+                    accurate and ready for a brighter future.
+                </p>
+
+            </section>
+
+            <!-- Right Result -->
+            <section class="bf-result-content">
+
+                <div class="bf-content-kicker">
+                    <span></span>
+                    EDIT &amp; SAVE
+                </div>
+
+                <h3>Student record<br>update status.</h3>
+
+                <p class="bf-subtitle">
+                    Your student record operation message is displayed below.
+                    Continue to return to the student details page.
+                </p>
+
+                <div class="bf-message-panel">
+                    <span class="bf-message-heading">Status Message</span>
+
+                    {% if msg %}
+                        {{ msg }}
+                    {% else %}
+                        Please continue to the student details page.
+                    {% endif %}
+                </div>
+
+                <form method="post"
+                      action="view_student_admin"
+                      class="bf-result-continue-form">
+
+                    <input type="hidden"
+                           name="H1"
+                           value="{{ email }}"/>
+
+                    <button type="submit" class="bf-result-continue">
+                        <span>Continue to Student Details</span>
+                        <span class="bf-continue-arrow">→</span>
+                    </button>
+
+                </form>
+
+                <div class="bf-result-hint">
+                    🔒 Your student details are managed through the institute portal.
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bf-result-footer">
+            <span><strong>BRIGHT FUTURE</strong> · Teaching Institute</span>
+            <span>Building Knowledge · Shaping Futures ✨</span>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

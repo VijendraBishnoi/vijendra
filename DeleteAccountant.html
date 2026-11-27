@@ -1,0 +1,27 @@
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<h1>Delete Accountant</h1>
+{% if record %}
+<form onsubmit="return confirm('Do you really want to delete it?')" method="post" action="delete_accountant1">
+    <h3>Name : {{record[0]}}</h3>
+    <p>
+        Address : {{record[1]}}<br/>
+        Contact : {{record[2]}}<br/>
+        Joining Date : {{record[3]}}<br/>
+        Email : {{record[4]}}<br/>
+    </p>
+
+    <input type="hidden" name="H2" value="{{record[4]}}"/>
+
+    <p>
+        <button type="submit">Delete Accountant</button>
+    </p>
+</form>
+
+{% endif %}
+{% if msg %}
+    <h3>{{msg}}</h3>
+{% endif %}
+
+{% endblock %}

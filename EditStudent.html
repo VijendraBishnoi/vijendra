@@ -1,0 +1,532 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+
+/* MAIN */
+.student-edit-page {
+    min-height: 85vh;
+    background: #f4f6fb;
+    padding: 40px 5%;
+}
+
+/* HEADING */
+.edit-heading {
+    border-left: 5px solid #2459c7;
+    padding-left: 18px;
+    margin-bottom: 35px;
+}
+
+.edit-heading h1 {
+    color: #0b2545;
+    font-size: 29px;
+    font-weight: 850;
+    margin-bottom: 7px;
+}
+
+.edit-heading p {
+    color: #8994a5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* MAIN LAYOUT */
+.student-edit-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+/* LEFT SIDE */
+.edit-sidebar {
+    background: linear-gradient(150deg, #0b2545, #2459c7);
+    padding: 35px 25px;
+    border-radius: 14px;
+    color: white;
+}
+
+.edit-sidebar-icon {
+    font-size: 55px;
+    color: #dbeafe;
+    margin-bottom: 20px;
+}
+
+.edit-sidebar h2 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.edit-sidebar p {
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 13px;
+}
+
+.sidebar-line {
+    width: 55px;
+    height: 4px;
+    background: #8eb8ff;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.sidebar-info {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 2.6;
+}
+
+/* RIGHT FORM */
+.edit-form-area {
+    padding: 5px 0;
+}
+
+.form-title {
+    color: #0b2545;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.form-subtitle {
+    color: #8994a5;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* FORM GRID */
+.student-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 25px;
+}
+
+.field-group label {
+    display: block;
+    color: #29415f;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #2459c7;
+    font-size: 17px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 49px;
+    padding: 10px 15px 10px 45px;
+    border: 1px solid #dce3ee;
+    border-radius: 9px;
+    background: white;
+    outline: none;
+    color: #18345a;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+    transition: .3s;
+}
+
+.input-wrapper input:focus {
+    border-color: #2459c7;
+    box-shadow: 0 0 0 3px rgba(36,89,199,.10);
+}
+
+/* BUTTONS */
+.form-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.save-btn {
+    border: none;
+    background: linear-gradient(100deg, #2459c7, #13315c);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(36,89,199,.2);
+}
+
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #e8eef8;
+    color: #29415f;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #d9e5f8;
+    color: #13315c;
+}
+
+/* SUCCESS MESSAGE */
+.message-box {
+    padding: 17px 20px;
+    background: #e8f7ee;
+    color: #167747;
+    border-left: 4px solid #22a06b;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-weight: 650;
+}
+
+.message-box a {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: #167747;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.message-box a:hover {
+    background: #105c36;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .student-edit-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .edit-sidebar {
+        padding: 27px;
+    }
+}
+
+@media(max-width: 550px) {
+    .student-edit-page {
+        padding: 25px 15px;
+    }
+
+    .edit-heading h1 {
+        font-size: 23px;
+    }
+
+    .student-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .save-btn,
+    .back-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+</style>
+
+
+<div class="student-edit-page">
+
+    <!-- HEADING -->
+    <div class="edit-heading">
+
+        <h1>
+            <i class="bi bi-person-gear"></i>
+            Edit Student Profile
+        </h1>
+
+        <p>
+            Bright Future Teaching Institute /
+            Update Student Information
+        </p>
+
+    </div>
+
+
+    {% if record %}
+
+    <div class="student-edit-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="edit-sidebar">
+
+            <div class="edit-sidebar-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <h2>
+                Update Student
+                Information
+            </h2>
+
+            <div class="sidebar-line"></div>
+
+            <p>
+                Keep student information accurate and
+                up to date. Make sure that all personal
+                and academic details are correct.
+            </p>
+
+            <div class="sidebar-info">
+
+                <div>
+                    <i class="bi bi-shield-check"></i>
+                    Secure Student Management
+                </div>
+
+                <div>
+                    <i class="bi bi-book-fill"></i>
+                    Academic Information
+                </div>
+
+                <div>
+                    <i class="bi bi-mortarboard-fill"></i>
+                    Bright Future Institute
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT FORM -->
+        <div class="edit-form-area">
+
+            <h3 class="form-title">
+                Student Details
+            </h3>
+
+            <p class="form-subtitle">
+                Update student information using the fields below.
+            </p>
+
+
+            <form method="post" action="edit_student1">
+
+                <div class="student-form-grid">
+
+                    <!-- NAME -->
+                    <div class="field-group">
+
+                        <label for="txt1">Student Name</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-person-fill"></i>
+
+                            <input
+                                value="{{ record[0] }}"
+                                type="text"
+                                name="T1"
+                                id="txt1"
+                                placeholder="Enter student name"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ROLL NUMBER -->
+                    <div class="field-group">
+
+                        <label for="txt2">Roll Number</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-hash"></i>
+
+                            <input
+                                value="{{ record[1] }}"
+                                type="text"
+                                name="T2"
+                                id="txt2"
+                                placeholder="Enter roll number"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CLASS -->
+                    <div class="field-group">
+
+                        <label for="txt3">Class</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-book-fill"></i>
+
+                            <input
+                                value="{{ record[2] }}"
+                                type="text"
+                                name="T3"
+                                id="txt3"
+                                placeholder="Enter class"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+                    <div class="field-group">
+
+                        <label for="txt4">Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                            <input
+                                value="{{ record[3] }}"
+                                type="text"
+                                name="T4"
+                                id="txt4"
+                                placeholder="Enter address"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTACT -->
+                    <div class="field-group">
+
+                        <label for="txt5">Contact Number</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-telephone-fill"></i>
+
+                            <input
+                                value="{{ record[4] }}"
+                                type="tel"
+                                name="T5"
+                                id="txt5"
+                                placeholder="Enter contact number"
+                                maxlength="10"
+                                pattern="[0-9]{10}"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="field-group">
+
+                        <label for="txt6">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-envelope-fill"></i>
+
+                            <input
+                                value="{{ record[5] }}"
+                                type="email"
+                                name="T6"
+                                id="txt6"
+                                placeholder="Enter email address"
+                                required
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <button type="submit" class="save-btn">
+
+                        <i class="bi bi-check-circle-fill"></i>
+                        Save Changes
+
+                    </button>
+
+                    <a href="student_dashboard" class="back-btn">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- MESSAGE -->
+    {% if msg %}
+
+    <div class="message-box">
+
+        <i class="bi bi-check-circle-fill"></i>
+        {{ msg }}
+
+        <br>
+
+        <a href="student_dashboard">
+            <i class="bi bi-house-door-fill"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

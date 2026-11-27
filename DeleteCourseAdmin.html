@@ -1,0 +1,433 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .dc-page {
+        min-height: 78vh;
+        padding: 40px 20px;
+        background: #f4f6fa;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .dc-layout {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(30, 40, 60, 0.10);
+    }
+
+    /* Left navy-blue and teal panel */
+    .dc-sidebar {
+        padding: 42px 34px;
+        background: linear-gradient(150deg, #102747, #176b78);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dc-sidebar::after {
+        content: "!";
+        position: absolute;
+        right: 15px;
+        bottom: 10px;
+        font-size: 260px;
+        line-height: 1;
+        font-weight: 900;
+        color: rgba(255,255,255,0.055);
+        pointer-events: none;
+    }
+
+    .dc-brand {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        color: #a9e8e2;
+        margin-bottom: 48px;
+    }
+
+    /* Red warning sign only */
+    .dc-warning-icon {
+        width: 66px;
+        height: 66px;
+        border: 2px solid #ef4444;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        font-weight: 800;
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.10);
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dc-sidebar h2 {
+        font-size: clamp(28px, 3vw, 38px);
+        line-height: 1.25;
+        margin: 0 0 18px;
+        font-weight: 750;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dc-sidebar p {
+        color: #d6e7ef;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dc-sidebar-footer {
+        border-top: 1px solid rgba(255,255,255,0.23);
+        padding-top: 20px;
+        margin-top: 45px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: #c5e3e8;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Right course details section */
+    .dc-content {
+        padding: 42px 40px;
+    }
+
+    .dc-eyebrow {
+        color: #128477;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .dc-content h1 {
+        color: #202d43;
+        font-size: clamp(27px, 3vw, 35px);
+        margin: 0 0 10px;
+        font-weight: 750;
+    }
+
+    .dc-description {
+        color: #778195;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0 0 28px;
+    }
+
+    .dc-details-title {
+        color: #344158;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e9edf3;
+        margin-bottom: 4px;
+    }
+
+    .dc-detail-row {
+        display: grid;
+        grid-template-columns: 135px minmax(0, 1fr);
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #edf0f5;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .dc-detail-label {
+        color: #7b879a;
+    }
+
+    .dc-detail-value {
+        color: #263650;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+    .dc-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    /* Teal delete button */
+    .dc-delete-btn {
+        flex: 1;
+        min-height: 49px;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: white;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .dc-delete-btn:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+    }
+
+    .dc-note {
+        color: #8993a4;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 20px 0 0;
+    }
+
+    /* Result message section */
+    .dc-message {
+        min-height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .dc-message h2 {
+        font-size: 29px;
+        color: #202d43;
+        margin: 0 0 14px;
+    }
+
+    .dc-message p {
+        color: #68758a;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .dc-status-icon {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: #e8f6ed;
+        color: #18844d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    /* Mobile responsive design */
+    @media (max-width: 700px) {
+        .dc-page {
+            padding: 20px 12px;
+            min-height: auto;
+        }
+
+        .dc-layout {
+            grid-template-columns: 1fr;
+            border-radius: 14px;
+        }
+
+        .dc-sidebar {
+            padding: 28px 24px;
+        }
+
+        .dc-brand {
+            margin-bottom: 25px;
+        }
+
+        .dc-warning-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .dc-sidebar h2 {
+            font-size: 29px;
+        }
+
+        .dc-sidebar-footer {
+            margin-top: 28px;
+        }
+
+        .dc-content {
+            padding: 30px 23px;
+        }
+
+        .dc-content h1 {
+            font-size: 29px;
+        }
+
+        .dc-detail-row {
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .dc-actions {
+            flex-direction: column;
+        }
+
+        .dc-delete-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="dc-page">
+    <div class="dc-layout">
+
+        <!-- Left Warning Panel -->
+        <section class="dc-sidebar">
+
+            <div>
+                <div class="dc-brand">BRIGHT FUTURE</div>
+
+                <div class="dc-warning-icon" aria-label="Warning">
+                    !
+                </div>
+
+                <h2>Delete Course<br>Assignment?</h2>
+
+                <p>
+                    Please review the course information carefully
+                    before confirming this action. Deleting the
+                    assignment may affect the student's course record.
+                </p>
+            </div>
+
+            <div class="dc-sidebar-footer">
+                STUDENT MANAGEMENT SYSTEM
+            </div>
+
+        </section>
+
+        <!-- Right Course Details -->
+        <section class="dc-content">
+
+            {% if record %}
+
+                <div class="dc-eyebrow">Action Required</div>
+
+                <h1>Delete Course</h1>
+
+                <p class="dc-description">
+                    Verify the details below before removing this
+                    course assignment from the student's record.
+                </p>
+
+                <div class="dc-details-title">
+                    Course Information
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Student ID</div>
+                    <div class="dc-detail-value">
+                        {{ record[1] }}
+                    </div>
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Course Name</div>
+                    <div class="dc-detail-value">
+                        {{ record[2] }}
+                    </div>
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Course Fee</div>
+                    <div class="dc-detail-value">
+                        ₹ {{ record[3] }}
+                    </div>
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Duration</div>
+                    <div class="dc-detail-value">
+                        {{ record[4] }}
+                    </div>
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Joining Date</div>
+                    <div class="dc-detail-value">
+                        {{ record[5] }}
+                    </div>
+                </div>
+
+                <div class="dc-detail-row">
+                    <div class="dc-detail-label">Remark</div>
+                    <div class="dc-detail-value">
+                        {% if record[6] %}
+                            {{ record[6] }}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </div>
+                </div>
+
+                <form
+                    method="post"
+                    action="delete_course_admin1"
+                    onsubmit="return confirm('Are you sure you want to delete this course assignment? This action may not be reversible.');"
+                >
+                    <input
+                        type="hidden"
+                        name="H_email"
+                        value="{{ record[1] }}"
+                    />
+
+                    <input
+                        type="hidden"
+                        name="cid"
+                        value="{{ record[0] }}"
+                    />
+
+                    <div class="dc-actions">
+                        <button type="submit" class="dc-delete-btn">
+                            Delete Course &nbsp; →
+                        </button>
+                    </div>
+                </form>
+
+                <p class="dc-note">
+                    Please confirm only if you are sure you want
+                    to remove this course assignment.
+                </p>
+
+            {% elif msg %}
+
+                <div class="dc-message">
+                    <div class="dc-status-icon">✓</div>
+
+                    <div class="dc-eyebrow">Action Update</div>
+
+                    <h2>Delete Course</h2>
+
+                    <p>{{ msg }}</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

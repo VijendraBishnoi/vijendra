@@ -1,0 +1,25 @@
+<h1>Delete Course</h1>
+{% if record %}
+<form onsubmit="return confirm('Do you really want to delete it?')" method="post" action="delete_course1">
+
+    <h3>Student ID : {{record[1]}}</h3>
+    <p>
+
+        Course : {{record[2]}}<br/>
+        Fee : {{record[3]}}<br/>
+        Duration : {{record[4]}}<br/>
+        Joining Date: {{record[5]}}<br/>
+        Remark : {{record[6]}}<br/>
+    </p>
+    <input type="hidden" name="H_email" value="{{record[1]}}" />
+    <input type="hidden" name="cid" value="{{record[0]}}" />
+
+    <p>
+        <button type="submit">Delete Course</button>
+    </p>
+</form>
+
+{% endif %}
+{% if msg %}
+    <h3>{{msg}}</h3>
+{% endif %}

@@ -1,0 +1,129 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+    .result-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: #f4f6fb;
+    }
+
+    .result-content {
+        width: 100%;
+        max-width: 750px;
+        text-align: center;
+        padding: 55px 30px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(11, 37, 69, 0.10);
+        border: 1px solid #e8edf5;
+    }
+
+    .success-icon {
+        width: 95px;
+        height: 95px;
+        margin: 0 auto 25px;
+        border-radius: 50%;
+        background: #e8f5ee;
+        color: #198754;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+    }
+
+    .result-content h1 {
+        color: #0b2545;
+        font-size: 32px;
+        font-weight: 750;
+        margin-bottom: 12px;
+    }
+
+    .result-message {
+        color: #526174;
+        font-size: 17px;
+        margin: 15px 0 30px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .continue-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 30px;
+        background: linear-gradient(135deg, #13315c, #2f6fed);
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: 0.3s ease;
+    }
+
+    .continue-btn:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(47, 111, 237, 0.25);
+    }
+
+    .result-footer {
+        color: #8994a5;
+        font-size: 13px;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 576px) {
+        .result-content {
+            padding: 40px 20px;
+        }
+
+        .result-content h1 {
+            font-size: 25px;
+        }
+
+        .result-message {
+            font-size: 15px;
+        }
+
+        .continue-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="result-wrapper">
+    <div class="result-content">
+
+        <div class="success-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <h1>Operation Completed!</h1>
+
+        <div class="result-message">
+            {% if msg %}
+                {{ msg }}
+            {% else %}
+                Your request has been processed successfully.
+            {% endif %}
+        </div>
+
+        <a href="show_students" class="continue-btn">
+            <i class="bi bi-arrow-left"></i>
+            Continue to Students
+        </a>
+
+        <div class="result-footer">
+            Bright Future Institute | Student Management System
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

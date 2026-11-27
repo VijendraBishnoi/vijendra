@@ -1,0 +1,324 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+    .fee-page {
+        min-height: 80vh;
+        background: #f4f6fb;
+        padding: 40px 20px;
+    }
+
+    .fee-container {
+        max-width: 1000px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 0.85fr 1.5fr;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(11,37,69,0.09);
+    }
+
+    .fee-sidebar {
+        background: linear-gradient(145deg, #0b2545, #2459c7);
+        color: white;
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .fee-icon {
+        width: 75px;
+        height: 75px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 37px;
+        margin-bottom: 25px;
+    }
+
+    .fee-sidebar h2 {
+        font-size: 27px;
+        font-weight: 750;
+        margin-bottom: 15px;
+    }
+
+    .fee-sidebar p {
+        color: #dce8ff;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+
+    .fee-content {
+        padding: 40px;
+    }
+
+    .fee-content h1 {
+        color: #0b2545;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .fee-subtitle {
+        color: #718096;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .section-heading {
+        color: #2459c7;
+        font-size: 16px;
+        font-weight: 750;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e8edf5;
+        margin-bottom: 20px;
+    }
+
+    .fee-label {
+        display: block;
+        color: #34445a;
+        font-size: 14px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .fee-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dce3ee;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        color: #0b2545;
+        background: white;
+        transition: 0.2s;
+    }
+
+    .fee-input:focus {
+        border-color: #2f6fed;
+        box-shadow: 0 0 0 3px rgba(47,111,237,0.10);
+    }
+
+    .fee-input[readonly] {
+        background: #f1f5fb;
+        color: #526174;
+        cursor: not-allowed;
+    }
+
+    .fee-field {
+        margin-bottom: 19px;
+    }
+
+    .deposit-btn {
+        width: 100%;
+        border: none;
+        padding: 14px;
+        margin-top: 12px;
+        background: linear-gradient(135deg, #13315c, #2f6fed);
+        color: white;
+        border-radius: 9px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .deposit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(47,111,237,0.25);
+    }
+
+    .deposit-btn i {
+        margin-right: 8px;
+    }
+
+    .secure-note {
+        margin-top: 20px;
+        padding: 13px;
+        border-radius: 8px;
+        background: #edf5ff;
+        color: #2459c7;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .no-fee {
+        max-width: 650px;
+        margin: 30px auto;
+        background: white;
+        padding: 45px 25px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(11,37,69,0.07);
+    }
+
+    .no-fee i {
+        font-size: 48px;
+        color: #2f6fed;
+    }
+
+    .no-fee h3 {
+        color: #0b2545;
+        margin-top: 15px;
+        font-weight: 750;
+    }
+
+    .no-fee p {
+        color: #718096;
+    }
+
+    @media(max-width: 768px) {
+        .fee-container {
+            grid-template-columns: 1fr;
+        }
+
+        .fee-sidebar {
+            padding: 30px 25px;
+        }
+
+        .fee-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .fee-sidebar h2 {
+            font-size: 23px;
+        }
+
+        .fee-content {
+            padding: 30px 22px;
+        }
+
+        .fee-content h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="fee-page">
+
+    {% if course %}
+
+    <div class="fee-container">
+
+        <!-- Left Information Section -->
+        <div class="fee-sidebar">
+
+            <div class="fee-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+            <h2>Fee Deposit</h2>
+
+            <p>
+                Submit your course fee details carefully.
+                Make sure the amount and payment information
+                are correct before submitting.
+            </p>
+
+            <p>
+                <i class="bi bi-shield-check"></i>
+                Bright Future Institute
+                <br>
+                Student Fee Management
+            </p>
+
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="fee-content">
+
+            <h1>Deposit Fee</h1>
+            <p class="fee-subtitle">
+                Enter payment information to record the fee deposit.
+            </p>
+
+            <form method="post" action="fee_deposit1">
+
+                <div class="section-heading">
+                    <i class="bi bi-person-vcard"></i>
+                    Student & Course Details
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Student Email</label>
+                    <input readonly type="text" name="T1"
+                           value="{{ email }}" class="fee-input" />
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Course Name</label>
+                    <input readonly type="text" name="T2"
+                           value="{{ course }}" class="fee-input" />
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Course ID</label>
+                    <input readonly type="text" name="cid"
+                           value="{{ cid }}" class="fee-input" />
+                </div>
+
+                <div class="section-heading mt-4">
+                    <i class="bi bi-cash-stack"></i>
+                    Payment Information
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Amount (₹)</label>
+                    <input type="number" name="T3"
+                           class="fee-input"
+                           placeholder="Enter deposit amount"
+                           min="1" step="0.01" required />
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Payment Method</label>
+                    <input type="text" name="T4"
+                           class="fee-input"
+                           placeholder="e.g. Cash, UPI, Bank Transfer"
+                           required />
+                </div>
+
+                <div class="fee-field">
+                    <label class="fee-label">Remark</label>
+                    <input type="text" name="T5"
+                           class="fee-input"
+                           placeholder="Enter payment remark" />
+                </div>
+
+                <button type="submit" class="deposit-btn">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Deposit Fee
+                </button>
+
+                <div class="secure-note">
+                    <i class="bi bi-info-circle-fill"></i>
+                    Please verify all payment details before submitting.
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% elif msg %}
+
+    <div class="no-fee">
+        <i class="bi bi-wallet"></i>
+        <h3>{{ msg }}</h3>
+        <p>Please check the course details and try again.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

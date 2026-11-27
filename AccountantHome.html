@@ -1,0 +1,468 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+
+/* Main Area */
+.accountant-profile-page {
+    background: #f5f7fc;
+    min-height: 85vh;
+    padding: 45px 5%;
+}
+
+/* Top Heading */
+.profile-title {
+    margin-bottom: 40px;
+    border-left: 5px solid #2459c7;
+    padding-left: 20px;
+}
+
+.profile-title h1 {
+    font-size: 30px;
+    font-weight: 850;
+    color: #0b2545;
+    margin-bottom: 8px;
+}
+
+.profile-title p {
+    color: #8490a3;
+    margin: 0;
+}
+
+/* Main Layout */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+/* Left Profile */
+.profile-left {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(160deg, #0b2545, #2459c7);
+    border-radius: 16px;
+    color: white;
+}
+
+.profile-picture {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2459c7;
+    font-size: 55px;
+    border: 5px solid rgba(255,255,255,0.35);
+}
+
+.profile-left h2 {
+    font-size: 22px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.profile-left .designation {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    color: #e5efff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.profile-left .institute-name {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Right Details */
+.profile-right {
+    padding: 10px 0;
+}
+
+.profile-right h3 {
+    color: #0b2545;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.profile-subtitle {
+    color: #8a96a8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Information Rows */
+.info-row {
+    display: grid;
+    grid-template-columns: 55px 180px 1fr;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 5px;
+    border-bottom: 1px solid #e4e9f1;
+    transition: 0.2s;
+}
+
+.info-row:hover {
+    background: #edf3ff;
+    padding-left: 12px;
+    border-radius: 10px;
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #e5edff;
+    color: #2459c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.info-label {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.info-value {
+    color: #18345a;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
+.profile-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.profile-action {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    transition: 0.3s;
+}
+
+.edit-action {
+    background: #2459c7;
+    color: white;
+}
+
+.edit-action:hover {
+    background: #0b2545;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.password-action {
+    background: #fff1d9;
+    color: #b97712;
+}
+
+.password-action:hover {
+    background: #f0a52b;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Bottom Footer */
+.profile-footer {
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    color: #8b96a7;
+    font-size: 13px;
+}
+
+/* No Profile */
+.no-profile {
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.no-profile i {
+    font-size: 55px;
+    color: #2459c7;
+}
+
+.no-profile h3 {
+    color: #0b2545;
+    margin-top: 15px;
+    font-weight: 800;
+}
+
+/* Responsive */
+@media(max-width: 850px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .profile-left {
+        max-width: 100%;
+    }
+
+    .profile-right {
+        padding: 15px 5px;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .accountant-profile-page {
+        padding: 25px 15px;
+    }
+
+    .profile-title h1 {
+        font-size: 23px;
+    }
+
+    .info-row {
+        grid-template-columns: 45px 1fr;
+        gap: 10px;
+    }
+
+    .info-value {
+        grid-column: 2;
+        margin-top: -8px;
+    }
+
+    .info-icon {
+        grid-row: span 2;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+
+    .profile-action {
+        justify-content: center;
+    }
+}
+
+</style>
+
+
+<div class="accountant-profile-page">
+
+    <!-- Heading -->
+
+    <div class="profile-title">
+
+        <h1>
+            <i class="bi bi-person-badge-fill"></i>
+            Accountant Profile
+        </h1>
+
+        <p>
+            Bright Future Teaching Institute / Staff Information
+        </p>
+
+    </div>
+
+
+    {% if acc %}
+
+    <div class="profile-layout">
+
+        <!-- LEFT SIDE -->
+
+        <div class="profile-left">
+
+            <div class="profile-picture">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <h2>{{ acc[0] }}</h2>
+
+            <span class="designation">
+                INSTITUTE ACCOUNTANT
+            </span>
+
+            <div class="institute-name">
+
+                <i class="bi bi-mortarboard-fill"></i>
+
+                <br>
+
+                BRIGHT FUTURE
+                <br>
+                TEACHING INSTITUTE
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="profile-right">
+
+            <h3>Personal Information</h3>
+
+            <p class="profile-subtitle">
+                Your registered professional details
+            </p>
+
+
+            <!-- Address -->
+
+            <div class="info-row">
+
+                <div class="info-icon">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <div class="info-label">
+                    Residential Address
+                </div>
+
+                <div class="info-value">
+                    {{ acc[1] }}
+                </div>
+
+            </div>
+
+
+            <!-- Contact -->
+
+            <div class="info-row">
+
+                <div class="info-icon">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+
+                <div class="info-label">
+                    Contact Number
+                </div>
+
+                <div class="info-value">
+                    {{ acc[2] }}
+                </div>
+
+            </div>
+
+
+            <!-- Joining Date -->
+
+            <div class="info-row">
+
+                <div class="info-icon">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+
+                <div class="info-label">
+                    Joining Date
+                </div>
+
+                <div class="info-value">
+                    {{ acc[3] }}
+                </div>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="info-row">
+
+                <div class="info-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+
+                <div class="info-label">
+                    Email Address
+                </div>
+
+                <div class="info-value">
+                    {{ acc[4] }}
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="profile-buttons">
+
+                <a href="accountant_profile"
+                   class="profile-action edit-action">
+
+                    <i class="bi bi-pencil-square"></i>
+                    Edit Profile
+
+                </a>
+
+
+                <a href="accountant_change_password"
+                   class="profile-action password-action">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Change Password
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% elif msg %}
+
+    <div class="no-profile">
+
+        <i class="bi bi-info-circle-fill"></i>
+
+        <h3>{{ msg }}</h3>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Footer -->
+
+    <div class="profile-footer">
+
+        <i class="bi bi-mortarboard-fill"></i>
+
+        Bright Future Teaching Institute
+
+        <br>
+
+        Accountant Management Portal
+
+    </div>
+
+</div>
+
+{% endblock %}

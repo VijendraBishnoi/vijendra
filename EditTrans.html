@@ -1,0 +1,352 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .et-page {
+        min-height: 75vh;
+        padding: 35px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f3f7fa;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .et-layout {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(16, 39, 71, 0.12);
+    }
+
+    /* Left panel */
+    .et-sidebar {
+        background: linear-gradient(145deg, #102747, #176b78);
+        padding: 45px 32px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .et-icon {
+        width: 75px;
+        height: 75px;
+        border: 2px solid rgba(255,255,255,0.6);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 34px;
+        margin-bottom: 27px;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .et-sidebar h2 {
+        color: #ffffff;
+        font-size: 29px;
+        line-height: 1.4;
+        margin: 0 0 15px;
+    }
+
+    .et-sidebar p {
+        color: #e0f2f4;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0 0 25px;
+    }
+
+    .et-info {
+        border-top: 1px solid rgba(255,255,255,0.25);
+        padding-top: 20px;
+        color: #d4ebee;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* Right form */
+    .et-content {
+        padding: 40px 42px;
+    }
+
+    .et-label-top {
+        color: #117f7b;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .et-content h1 {
+        color: #102747;
+        font-size: 29px;
+        margin: 0 0 10px;
+    }
+
+    .et-subtitle {
+        color: #718096;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 28px;
+    }
+
+    .et-divider {
+        height: 4px;
+        width: 60px;
+        background: #159b96;
+        border-radius: 5px;
+        margin-bottom: 25px;
+    }
+
+    .et-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px 20px;
+    }
+
+    .et-field {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .et-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .et-field label {
+        font-size: 13px;
+        font-weight: bold;
+        color: #34465b;
+    }
+
+    .et-field input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        height: 45px;
+        padding: 11px 13px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #26384c;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .et-field input:focus {
+        border-color: #159b96;
+        box-shadow: 0 0 0 3px rgba(21,155,150,0.12);
+    }
+
+    .et-field input[readonly] {
+        background: #f0f4f7;
+        color: #65758a;
+        cursor: not-allowed;
+    }
+
+    .et-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .et-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 8px;
+        background: #117f7b;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .et-save:hover {
+        background: #0c625f;
+        transform: translateY(-2px);
+    }
+
+    .et-save span {
+        font-size: 18px;
+    }
+
+    .et-message {
+        margin-top: 22px;
+        padding: 14px 16px;
+        background: #e8f6f5;
+        border-left: 4px solid #159b96;
+        border-radius: 6px;
+        color: #145c59;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 800px) {
+        .et-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .et-sidebar {
+            padding: 30px 25px;
+        }
+
+        .et-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .et-sidebar h2 {
+            font-size: 25px;
+        }
+
+        .et-content {
+            padding: 32px 25px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .et-page {
+            padding: 18px 10px;
+        }
+
+        .et-form {
+            grid-template-columns: 1fr;
+            gap: 17px;
+        }
+
+        .et-field.full,
+        .et-actions {
+            grid-column: auto;
+        }
+
+        .et-content h1 {
+            font-size: 25px;
+        }
+
+        .et-save {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="et-page">
+    <div class="et-layout">
+
+        <!-- Left Information Panel -->
+        <div class="et-sidebar">
+            <div class="et-icon">₹</div>
+
+            <h2>Transaction Management</h2>
+
+            <p>
+                Review and update the student's payment
+                transaction details. Verify the amount,
+                payment method and deposit date before saving.
+            </p>
+
+            <div class="et-info">
+                <strong>Payment Record</strong><br>
+                Student and course information are kept
+                read-only to help prevent accidental changes.
+            </div>
+        </div>
+
+        <!-- Right Edit Form -->
+        <div class="et-content">
+            <div class="et-label-top">Admin Dashboard</div>
+
+            <h1>Edit Transaction</h1>
+
+            <p class="et-subtitle">
+                Update the required transaction details below.
+            </p>
+
+            <div class="et-divider"></div>
+
+            {% if record %}
+            <form method="post" action="edit_trans1" class="et-form">
+
+                <input type="hidden" name="tno" value="{{ record[0] }}" />
+                <input type="hidden" name="H1" value="{{ record[1] }}" />
+
+                <div class="et-field full">
+                    <label for="txt1">Student Email</label>
+                    <input readonly value="{{ record[1] }}" type="text"
+                           name="T1" id="txt1" />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt2">Course</label>
+                    <input readonly value="{{ record[2] }}" type="text"
+                           name="T2" id="txt2" />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt3">Student Course ID</label>
+                    <input readonly value="{{ record[3] }}" type="text"
+                           name="T3" id="txt3" />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt4">Amount (₹)</label>
+                    <input value="{{ record[4] }}" type="number"
+                           min="0" step="0.01" name="T4" id="txt4"
+                           required />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt5">Payment Method</label>
+                    <input value="{{ record[5] }}" type="text"
+                           name="T5" id="txt5" required />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt6">Deposit Date</label>
+                    <input value="{{ record[6] }}" type="text"
+                           name="T6" id="txt6" required />
+                </div>
+
+                <div class="et-field">
+                    <label for="txt7">Remark</label>
+                    <input value="{{ record[7] }}" type="text"
+                           name="T7" id="txt7" />
+                </div>
+
+                <div class="et-actions">
+                    <button type="submit" class="et-save">
+                        Save Changes <span>→</span>
+                    </button>
+                </div>
+
+            </form>
+            {% endif %}
+
+            {% if msg %}
+                <div class="et-message">{{ msg }}</div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

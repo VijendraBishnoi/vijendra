@@ -1,0 +1,39 @@
+<h1>Edit and Save</h1>
+{% if record %}
+<form method="post" action="edit_mastercourse1">
+
+    <p>
+        <label for="txt1">Course Name</label>
+        <input value="{{record[0]}}" type="text" name="T1" id="txt1"/>
+    </p>
+
+    <p>
+        <label for="txt2">Fee</label>
+        <input value="{{record[1]}}" type="text" name="T2" id="txt2"/>
+    </p>
+
+    <p>
+        <label for="txt3">Duration</label>
+        <input value="{{record[2]}}" type="text" name="T3" id="txt3"/>
+    </p>
+
+    <p>
+        <label for="txt4">Remark</label>
+        <input value="{{record[3]}}" type="text" name="T4" id="txt4"/>
+    </p>
+
+
+    <p>
+        <button type="submit">Save Changes</button>
+    </p>
+
+
+
+
+</form>
+
+{% endif %}
+{% if msg %}
+<h3>{{msg}}</h3>
+
+{% endif %}

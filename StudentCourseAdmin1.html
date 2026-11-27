@@ -1,0 +1,297 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+    .bf-result-page {
+        min-height: 75vh;
+        padding: 45px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f3f6fc;
+    }
+
+    .bf-result-layout {
+        width: 100%;
+        max-width: 1000px;
+        min-height: 430px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #fff;
+        overflow: hidden;
+        border-radius: 22px;
+        box-shadow: 0 18px 55px rgba(22, 40, 80, 0.12);
+    }
+
+    .bf-result-side {
+        background: linear-gradient(145deg, #101c3d, #174c83);
+        color: white;
+        padding: 45px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bf-result-side::before,
+    .bf-result-side::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 50%;
+        width: 220px;
+        height: 220px;
+        right: -100px;
+        top: -65px;
+    }
+
+    .bf-result-side::after {
+        width: 150px;
+        height: 150px;
+        right: -45px;
+        top: auto;
+        bottom: -60px;
+    }
+
+    .bf-result-brand {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: #a9d5ff;
+        margin-bottom: 28px;
+    }
+
+    .bf-result-side h2 {
+        font-size: clamp(27px, 3vw, 36px);
+        line-height: 1.25;
+        margin: 0 0 16px;
+        font-weight: 750;
+    }
+
+    .bf-result-side p {
+        font-size: 15px;
+        color: #d6e5f7;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .bf-result-number {
+        margin-top: 42px;
+        font-size: 12px;
+        color: #a9d5ff;
+        letter-spacing: 2px;
+    }
+
+    .bf-result-content {
+        padding: 50px 42px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .bf-result-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: #e6f8ef;
+        color: #15945b;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 38px;
+        font-weight: bold;
+        margin-bottom: 27px;
+        animation: bf-pop 0.55s ease-out;
+    }
+
+    @keyframes bf-pop {
+        0% { transform: scale(0.65); opacity: 0; }
+        70% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    .bf-result-label {
+        color: #18875b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .bf-result-content h1 {
+        font-size: clamp(25px, 3vw, 34px);
+        color: #172747;
+        margin: 0 0 16px;
+        font-weight: 750;
+    }
+
+    .bf-result-message {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #65718a;
+        overflow-wrap: anywhere;
+        margin: 0 0 30px;
+    }
+
+    .bf-continue-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 13px;
+        min-height: 52px;
+        padding: 0 27px;
+        border-radius: 9px;
+        background: #1768c4;
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: background 0.25s, transform 0.25s,
+                    box-shadow 0.25s;
+        box-shadow: 0 7px 18px rgba(23,104,196,0.2);
+    }
+
+    .bf-continue-btn:hover {
+        background: #104e98;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(23,104,196,0.28);
+    }
+
+    .bf-continue-btn span {
+        font-size: 21px;
+        transition: transform 0.25s;
+    }
+
+    .bf-continue-btn:hover span {
+        transform: translateX(4px);
+    }
+
+    .bf-result-footer {
+        margin-top: 28px;
+        padding-top: 17px;
+        border-top: 1px solid #edf0f5;
+        width: 100%;
+        font-size: 12px;
+        color: #8a95a8;
+    }
+
+    @media (max-width: 650px) {
+        .bf-result-page {
+            padding: 22px 12px;
+            min-height: auto;
+        }
+
+        .bf-result-layout {
+            grid-template-columns: 1fr;
+            border-radius: 16px;
+        }
+
+        .bf-result-side {
+            padding: 28px 25px;
+            min-height: 210px;
+        }
+
+        .bf-result-brand {
+            margin-bottom: 17px;
+        }
+
+        .bf-result-side h2 {
+            font-size: 27px;
+        }
+
+        .bf-result-number {
+            margin-top: 20px;
+        }
+
+        .bf-result-content {
+            padding: 32px 25px;
+        }
+
+        .bf-result-icon {
+            width: 64px;
+            height: 64px;
+            font-size: 32px;
+            margin-bottom: 21px;
+        }
+
+        .bf-result-content h1 {
+            font-size: 27px;
+        }
+
+        .bf-continue-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="bf-result-page">
+    <div class="bf-result-layout">
+
+        <!-- Left Side -->
+        <section class="bf-result-side">
+            <div class="bf-result-brand">
+                BRIGHT FUTURE
+            </div>
+
+            <h2>Building Your Future, One Step at a Time.</h2>
+
+            <p>
+                Manage student enrolments and keep your
+                institute's academic journey organised.
+            </p>
+
+            <div class="bf-result-number">
+                STUDENT MANAGEMENT SYSTEM
+            </div>
+        </section>
+
+        <!-- Right Side -->
+        <section class="bf-result-content">
+
+            <div class="bf-result-icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <div class="bf-result-label">
+                Process Update
+            </div>
+
+            <h1>Assign Course</h1>
+
+            {% if msg %}
+                <p class="bf-result-message">{{ msg }}</p>
+            {% else %}
+                <p class="bf-result-message">
+                    Your course assignment request has been processed.
+                    Continue to return to the student management section.
+                </p>
+            {% endif %}
+
+            {% if email %}
+                <form method="post" action="view_student_admin">
+                    <input type="hidden" name="H1" value="{{ email }}" />
+
+                    <button type="submit" class="bf-continue-btn">
+                        Continue
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            {% endif %}
+
+            <div class="bf-result-footer">
+                Bright Future Teaching Institute
+            </div>
+
+        </section>
+    </div>
+</div>
+
+{% endblock %}

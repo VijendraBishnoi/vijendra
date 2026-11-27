@@ -1,0 +1,589 @@
+
+{% extends 'A1.html' %}
+{% block m1 %}
+
+<style>
+.bf-directory, .bf-directory * {
+    box-sizing: border-box;
+}
+
+.bf-directory {
+    --navy: #13264b;
+    --blue: #2563eb;
+    --muted: #64748b;
+    background: #f5f7fb;
+    min-height: 80vh;
+    padding: 35px 20px 50px;
+    color: var(--navy);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+.bf-dir-header {
+    max-width: 1180px;
+    margin: 0 auto 35px;
+    padding: 32px 35px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #102044, #244d91);
+    color: white;
+    border-radius: 4px 22px 4px 22px;
+}
+
+.bf-dir-header::after {
+    content: "BF";
+    position: absolute;
+    right: 28px;
+    top: -35px;
+    font-size: 150px;
+    font-weight: 900;
+    letter-spacing: -12px;
+    color: rgba(255,255,255,.055);
+    pointer-events: none;
+}
+
+.bf-dir-brand {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #bfdbfe;
+    margin-bottom: 12px;
+}
+
+.bf-dir-header h1 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 850;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.bf-dir-header p {
+    position: relative;
+    z-index: 1;
+    color: #dbeafe;
+    max-width: 600px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Directory heading */
+.bf-dir-section {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.bf-dir-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #dce5f1;
+    margin-bottom: 8px;
+}
+
+.bf-dir-section-head h2 {
+    font-size: 20px;
+    font-weight: 850;
+    margin: 0;
+    color: var(--navy);
+}
+
+.bf-dir-section-head span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--blue);
+    text-transform: uppercase;
+}
+
+/* Column labels */
+.bf-dir-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 115px 115px minmax(180px, .9fr);
+    gap: 22px;
+    padding: 14px 22px;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Horizontal course row */
+.bf-dir-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 115px 115px minmax(180px, .9fr);
+    gap: 22px;
+    align-items: center;
+    padding: 23px 22px;
+    margin-bottom: 10px;
+    background: #fff;
+    border-left: 4px solid #d7e5ff;
+    border-bottom: 1px solid #e4eaf3;
+    transition: border-color .2s, background .2s;
+}
+
+.bf-dir-row:hover {
+    border-left-color: var(--blue);
+    background: #fbfdff;
+}
+
+.bf-dir-course {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.bf-dir-number {
+    flex-shrink: 0;
+    width: 43px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf1ff;
+    color: #1d4ed8;
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: 3px 12px 3px 12px;
+}
+
+.bf-dir-course-info {
+    min-width: 0;
+}
+
+.bf-dir-course-info small {
+    display: block;
+    color: #2563eb;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.bf-dir-course-info h3 {
+    color: #142448;
+    font-size: 17px;
+    font-weight: 850;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin: 0 0 8px;
+}
+
+.bf-dir-remark {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.bf-dir-remark strong {
+    color: #334155;
+}
+
+.bf-dir-metric {
+    min-width: 0;
+}
+
+.bf-dir-metric small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .6px;
+    font-weight: 800;
+    color: #94a3b8;
+    margin-bottom: 7px;
+}
+
+.bf-dir-fee {
+    color: #15803d;
+    font-size: 17px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.bf-dir-duration {
+    color: #172554;
+    font-size: 14px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* Form area */
+.bf-dir-action {
+    min-width: 0;
+    padding-left: 18px;
+    border-left: 1px dashed #d4deec;
+}
+
+.bf-dir-action label {
+    display: block;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.bf-dir-action input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 1px solid #dbe3ef;
+    border-radius: 6px;
+    padding: 10px 11px;
+    color: #172554;
+    background: #f8fafc;
+    outline: none;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.bf-dir-action input[type="text"]:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+    background: white;
+}
+
+.bf-dir-action input::placeholder {
+    color: #94a3b8;
+}
+
+.bf-dir-choose {
+    margin-top: 9px;
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #17356b;
+    color: white;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    transition: background .2s, transform .2s;
+}
+
+.bf-dir-choose:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+.bf-dir-choose span {
+    font-size: 17px;
+}
+
+/* Empty state */
+.bf-dir-empty {
+    max-width: 1180px;
+    margin: 25px auto;
+    padding: 45px 22px;
+    text-align: center;
+    border-top: 3px solid #2563eb;
+    background: white;
+}
+
+.bf-dir-empty-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.bf-dir-empty h3 {
+    font-size: 22px;
+    font-weight: 850;
+    margin: 0 0 10px;
+}
+
+.bf-dir-empty p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.bf-dir-footer {
+    max-width: 1180px;
+    margin: 24px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid #dce5f1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bf-dir-footer strong {
+    color: #1d3b70;
+    letter-spacing: .6px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .bf-dir-columns {
+        display: none;
+    }
+
+    .bf-dir-row {
+        grid-template-columns: minmax(0, 1fr) 130px 130px;
+        gap: 18px;
+        padding: 22px 18px;
+    }
+
+    .bf-dir-action {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px dashed #d4deec;
+        padding: 17px 0 0;
+    }
+
+    .bf-dir-action form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 10px;
+        align-items: end;
+    }
+
+    .bf-dir-action label {
+        grid-column: 1 / -1;
+        margin-bottom: -3px;
+    }
+
+    .bf-dir-choose {
+        margin-top: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .bf-directory {
+        padding: 22px 12px 35px;
+    }
+
+    .bf-dir-header {
+        padding: 27px 22px;
+        margin-bottom: 25px;
+    }
+
+    .bf-dir-header::after {
+        right: -5px;
+        font-size: 100px;
+        top: -5px;
+    }
+
+    .bf-dir-header h1 {
+        font-size: 31px;
+    }
+
+    .bf-dir-header p {
+        font-size: 13px;
+    }
+
+    .bf-dir-section-head h2 {
+        font-size: 18px;
+    }
+
+    .bf-dir-section-head span {
+        font-size: 9px;
+        letter-spacing: .4px;
+    }
+
+    .bf-dir-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+        padding: 19px 14px;
+        margin-bottom: 12px;
+    }
+
+    .bf-dir-course {
+        grid-column: 1 / -1;
+    }
+
+    .bf-dir-number {
+        width: 40px;
+        height: 44px;
+    }
+
+    .bf-dir-course-info h3 {
+        font-size: 16px;
+    }
+
+    .bf-dir-metric {
+        padding: 11px;
+        background: #f8fafc;
+        border: 1px solid #edf1f7;
+        border-radius: 5px;
+    }
+
+    .bf-dir-action {
+        grid-column: 1 / -1;
+    }
+
+    .bf-dir-action form {
+        display: block;
+    }
+
+    .bf-dir-action label {
+        margin-bottom: 8px;
+    }
+
+    .bf-dir-choose {
+        margin-top: 10px;
+        min-height: 44px;
+    }
+
+    .bf-dir-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-dir-row,
+    .bf-dir-choose {
+        transition: none;
+    }
+}
+</style>
+
+<div class="bf-directory">
+
+    <header class="bf-dir-header">
+        <div class="bf-dir-brand">
+            BRIGHT FUTURE TEACHING INSTITUTE
+        </div>
+
+        <h1>Course Directory<span style="color:#93c5fd;">.</span></h1>
+
+        <p>
+            Explore our learning programmes, compare fees and duration,
+            and select the course that matches your learning goals.
+        </p>
+    </header>
+
+    {% if courses %}
+
+        <section class="bf-dir-section">
+
+            <div class="bf-dir-section-head">
+                <h2>Available Programmes</h2>
+                <span>Choose your future →</span>
+            </div>
+
+            <div class="bf-dir-columns">
+                <div>Course Information</div>
+                <div>Course Fee</div>
+                <div>Duration</div>
+                <div>Choose Programme</div>
+            </div>
+
+            {% for crs in courses %}
+
+                <div class="bf-dir-row">
+
+                    <!-- Course details -->
+                    <div class="bf-dir-course">
+                        <div class="bf-dir-number">
+                            {{ "%02d"|format(loop.index) }}
+                        </div>
+
+                        <div class="bf-dir-course-info">
+                            <small>Learning Programme</small>
+                            <h3>{{ crs[0] }}</h3>
+
+                            <div class="bf-dir-remark">
+                                <strong>About:</strong> {{ crs[3] }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fee -->
+                    <div class="bf-dir-metric">
+                        <small>COURSE FEE</small>
+                        <div class="bf-dir-fee">₹ {{ crs[1] }}</div>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="bf-dir-metric">
+                        <small>DURATION</small>
+                        <div class="bf-dir-duration">{{ crs[2] }}</div>
+                    </div>
+
+                    <!-- Choose form -->
+                    <div class="bf-dir-action">
+
+                        <form method="post" action="student_course_admin1">
+
+                            <input type="hidden" name="H1"
+                                   value="{{ email }}" />
+
+                            <input type="hidden" name="H2"
+                                   value="{{ crs[0] }}" />
+
+                            <input type="hidden" name="H3"
+                                   value="{{ crs[1] }}" />
+
+                            <input type="hidden" name="H4"
+                                   value="{{ crs[2] }}" />
+
+                            <label>Additional Details</label>
+
+                            <input
+                                type="text"
+                                name="T1"
+                                placeholder="Enter details..."
+                            />
+
+                            <button type="submit" class="bf-dir-choose">
+                                Choose Course
+                                <span>→</span>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <footer class="bf-dir-footer">
+            <span><strong>BRIGHT FUTURE</strong> · Teaching Institute</span>
+            <span>Learn Today. Lead Tomorrow.</span>
+        </footer>
+
+    {% elif msg %}
+
+        <div class="bf-dir-empty">
+            <div class="bf-dir-empty-icon">📚</div>
+            <h3>Course Information</h3>
+            <p>{{ msg }}</p>
+        </div>
+
+    {% else %}
+
+        <div class="bf-dir-empty">
+            <div class="bf-dir-empty-icon">📖</div>
+            <h3>No Courses Available</h3>
+            <p>Please contact the institute administrator for more information.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

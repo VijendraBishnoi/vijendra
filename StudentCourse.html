@@ -1,0 +1,283 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+    .course-page {
+        min-height: 80vh;
+        background: #f4f6fb;
+        padding: 40px 20px;
+    }
+
+    .course-header {
+        max-width: 1100px;
+        margin: auto;
+        margin-bottom: 35px;
+    }
+
+    .course-header h1 {
+        color: #0b2545;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .course-header p {
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .course-grid {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .course-item {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #e6ebf3;
+        box-shadow: 0 8px 25px rgba(11,37,69,0.06);
+        transition: 0.3s ease;
+    }
+
+    .course-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(11,37,69,0.12);
+    }
+
+    .course-top {
+        background: linear-gradient(135deg, #0b2545, #2f6fed);
+        padding: 25px;
+        color: white;
+    }
+
+    .course-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 17px;
+    }
+
+    .course-top h3 {
+        font-size: 21px;
+        font-weight: 750;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .course-body {
+        padding: 24px;
+    }
+
+    .course-detail {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #edf0f5;
+        font-size: 14px;
+    }
+
+    .course-detail span:first-child {
+        color: #718096;
+        font-weight: 600;
+    }
+
+    .course-detail span:last-child {
+        color: #0b2545;
+        font-weight: 700;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .course-fee {
+        color: #198754 !important;
+    }
+
+    .other-label {
+        display: block;
+        color: #0b2545;
+        font-weight: 650;
+        font-size: 14px;
+        margin: 20px 0 8px;
+    }
+
+    .other-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dce3ee;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .other-input:focus {
+        border-color: #2f6fed;
+        box-shadow: 0 0 0 3px rgba(47,111,237,0.10);
+    }
+
+    .choose-btn {
+        width: 100%;
+        border: none;
+        margin-top: 18px;
+        padding: 13px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #13315c, #2f6fed);
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .choose-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(47,111,237,0.25);
+    }
+
+    .no-course {
+        max-width: 700px;
+        margin: 30px auto;
+        background: white;
+        padding: 45px 25px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(11,37,69,0.06);
+    }
+
+    .no-course i {
+        font-size: 50px;
+        color: #2f6fed;
+    }
+
+    .no-course h3 {
+        color: #0b2545;
+        margin-top: 15px;
+        font-weight: 700;
+    }
+
+    .no-course p {
+        color: #718096;
+        margin-top: 10px;
+    }
+
+    @media(max-width: 950px) {
+        .course-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .course-page {
+            padding: 30px 15px;
+        }
+
+        .course-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .course-header h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="course-page">
+
+    <div class="course-header">
+        <h1>
+            <i class="bi bi-journal-bookmark-fill"></i>
+            Assign Course
+        </h1>
+        <p>Select a course and assign it to the student.</p>
+    </div>
+
+    {% if courses %}
+
+    <div class="course-grid">
+
+        {% for crs in courses %}
+
+        <div class="course-item">
+
+            <div class="course-top">
+                <div class="course-icon">
+                    <i class="bi bi-book-half"></i>
+                </div>
+
+                <h3>{{ crs[0] }}</h3>
+            </div>
+
+            <div class="course-body">
+
+                <form method="post" action="student_course1">
+
+                    <input type="hidden" name="H1" value="{{ email }}" />
+                    <input type="hidden" name="H2" value="{{ crs[0] }}" />
+                    <input type="hidden" name="H3" value="{{ crs[1] }}" />
+                    <input type="hidden" name="H4" value="{{ crs[2] }}" />
+
+                    <div class="course-detail">
+                        <span><i class="bi bi-currency-rupee"></i> Fee</span>
+                        <span class="course-fee">₹ {{ crs[1] }}</span>
+                    </div>
+
+                    <div class="course-detail">
+                        <span><i class="bi bi-clock"></i> Duration</span>
+                        <span>{{ crs[2] }}</span>
+                    </div>
+
+                    <div class="course-detail">
+                        <span><i class="bi bi-info-circle"></i> Remark</span>
+                        <span>{{ crs[3] }}</span>
+                    </div>
+
+                    <label class="other-label" for="other-{{ loop.index }}">
+                        Enter Other Details
+                    </label>
+
+                    <input
+                        type="text"
+                        id="other-{{ loop.index }}"
+                        name="T1"
+                        class="other-input"
+                        placeholder="Enter additional details..."
+                    />
+
+                    <button type="submit" class="choose-btn">
+                        <i class="bi bi-check-circle"></i>
+                        Choose This Course
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% elif msg %}
+
+    <div class="no-course">
+        <i class="bi bi-journal-x"></i>
+        <h3>{{ msg }}</h3>
+        <p>Please check available courses or contact the administrator.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

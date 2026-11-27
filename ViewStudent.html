@@ -1,0 +1,821 @@
+
+{% extends 'A2.html' %}
+{% block m2 %}
+
+<style>
+
+/* MAIN */
+.student-dashboard {
+    background: #f4f6fb;
+    min-height: 85vh;
+    padding: 35px 5%;
+}
+
+/* HEADER */
+.student-header {
+    background: linear-gradient(110deg, #0b2545, #2459c7);
+    padding: 28px 32px;
+    border-radius: 13px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.student-header h1 {
+    font-size: 27px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.student-header p {
+    color: #dbeafe;
+    font-size: 13px;
+    margin: 0;
+}
+
+.student-header-icon {
+    font-size: 45px;
+    color: #dbeafe;
+}
+
+/* SECTION HEADING */
+.section-heading {
+    border-left: 5px solid #2459c7;
+    padding-left: 16px;
+    margin: 35px 0 20px;
+}
+
+.section-heading h2 {
+    color: #0b2545;
+    font-size: 21px;
+    font-weight: 850;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #8994a5;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* PROFILE LAYOUT */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    background: white;
+    border: 1px solid #e1e7f0;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+/* PROFILE LEFT */
+.profile-left {
+    background: linear-gradient(150deg, #0b2545, #2459c7);
+    color: white;
+    padding: 30px 23px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 42px;
+}
+
+.profile-left h3 {
+    font-size: 21px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.profile-left p {
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.profile-actions a,
+.profile-actions button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.edit-profile-btn {
+    background: white;
+    color: #16468b;
+}
+
+.delete-profile-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.profile-actions a:hover,
+.profile-actions button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+/* PROFILE RIGHT */
+.profile-right {
+    padding: 30px;
+}
+
+.profile-right h3 {
+    color: #0b2545;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 30px;
+}
+
+.info-item label {
+    display: block;
+    color: #8994a5;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.info-item p {
+    color: #29415f;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.info-item i {
+    color: #2459c7;
+    margin-right: 7px;
+}
+
+/* COURSE TOP */
+.course-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.add-course-btn {
+    background: linear-gradient(100deg, #2459c7, #13315c);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-course-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36,89,199,.2);
+}
+
+/* TABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.dashboard-table thead {
+    background: #0b2545;
+    color: white;
+}
+
+.dashboard-table th {
+    padding: 16px;
+    font-size: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    padding: 14px 16px;
+    color: #40536d;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f5;
+    vertical-align: middle;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f3f7ff;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.pay-btn,
+.course-edit-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pay-btn {
+    background: #168451;
+}
+
+.course-edit-btn {
+    background: #2459c7;
+}
+
+.pay-btn:hover,
+.course-edit-btn:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+/* COURSE NAME */
+.course-name {
+    color: #0b2545;
+    font-weight: 750;
+}
+
+.amount {
+    color: #168451;
+    font-weight: 800;
+}
+
+/* EMPTY */
+.empty-section {
+    background: white;
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+    color: #8994a5;
+}
+
+.empty-section i {
+    font-size: 38px;
+    color: #8ba7d8;
+}
+
+.empty-section p {
+    margin: 10px 0 0;
+}
+
+/* MESSAGE */
+.error-message {
+    background: #fff0f0;
+    color: #b42318;
+    padding: 20px;
+    border-left: 5px solid #dc3545;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+.dashboard-footer {
+    text-align: center;
+    color: #8994a5;
+    font-size: 13px;
+    border-top: 1px solid #dfe6ef;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-left {
+        padding: 28px;
+    }
+
+    .profile-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .profile-actions a,
+    .profile-actions button {
+        max-width: 160px;
+    }
+}
+
+@media(max-width: 550px) {
+    .student-dashboard {
+        padding: 22px 13px;
+    }
+
+    .student-header {
+        padding: 22px;
+    }
+
+    .student-header h1 {
+        font-size: 22px;
+    }
+
+    .profile-right {
+        padding: 22px 17px;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions a,
+    .profile-actions button {
+        max-width: 100%;
+    }
+
+    .course-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+.calc-wrap {
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .calc-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .calc-card {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border-left: 5px solid;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .calc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+  .calc-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .calc-value {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .calc-total { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+  .calc-paid  { background: #ecfdf5; border-color: #10b981; color: #047857; }
+  .calc-due   { background: #fef2f2; border-color: #ef4444; color: #b91c1c; }
+
+</style>
+
+
+<div class="student-dashboard">
+
+{% if record %}
+
+
+<!-- HEADER -->
+<div class="student-header">
+
+    <div>
+        <h1>
+            <i class="bi bi-mortarboard-fill"></i>
+            Student Dashboard
+        </h1>
+
+        <p>
+            Bright Future Teaching Institute /
+            Student Information & Management
+        </p>
+    </div>
+
+    <div class="student-header-icon">
+        <i class="bi bi-person-workspace"></i>
+    </div>
+
+</div>
+
+
+<!-- STUDENT PROFILE -->
+<div class="section-heading">
+
+    <h2>
+        <i class="bi bi-person-vcard-fill"></i>
+        Student Profile
+    </h2>
+
+    <p>Personal and academic information</p>
+
+</div>
+
+
+<div class="profile-layout">
+
+    <!-- LEFT PROFILE -->
+    <div class="profile-left">
+
+        <div class="profile-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <h3>{{ record[0] }}</h3>
+
+        <p>
+            <i class="bi bi-patch-check-fill"></i>
+            Registered Student
+        </p>
+
+        <div class="profile-actions">
+
+            <form method="post" action="edit_student">
+                <input type="hidden" name="H1" value="{{ record[5] }}"/>
+                <button type="submit" class="edit-profile-btn">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit Profile
+                </button>
+            </form>
+
+            <form method="post" action="delete_student"
+                  onsubmit="return confirm('Are you sure you want to delete this student? This action cannot be undone.');">
+
+                <input type="hidden" name="H2" value="{{ record[5] }}"/>
+
+                <button type="submit" class="delete-profile-btn">
+                    <i class="bi bi-trash-fill"></i>
+                    Delete Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT PROFILE DETAILS -->
+    <div class="profile-right">
+
+        <h3>Personal Information</h3>
+
+        <div class="profile-info-grid">
+
+            <div class="info-item">
+                <label>Roll Number</label>
+                <p><i class="bi bi-hash"></i>{{ record[1] }}</p>
+            </div>
+
+            <div class="info-item">
+                <label>Class</label>
+                <p><i class="bi bi-book-fill"></i>{{ record[2] }}</p>
+            </div>
+
+            <div class="info-item">
+                <label>Address</label>
+                <p><i class="bi bi-geo-alt-fill"></i>{{ record[3] }}</p>
+            </div>
+
+            <div class="info-item">
+                <label>Contact Number</label>
+                <p><i class="bi bi-telephone-fill"></i>{{ record[4] }}</p>
+            </div>
+
+            <div class="info-item">
+                <label>Email Address</label>
+                <p><i class="bi bi-envelope-fill"></i>{{ record[5] }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- COURSES -->
+<div class="section-heading">
+
+    <h2>
+        <i class="bi bi-journal-bookmark-fill"></i>
+        Course Management
+    </h2>
+
+    <p>Manage student courses and fee payments</p>
+
+</div>
+
+
+<div class="course-top">
+
+    <div style="color:#64748b;font-size:14px;">
+        <i class="bi bi-book-half"></i>
+        Student Enrolled Courses
+    </div>
+
+    <form method="post" action="student_course">
+
+        <input type="hidden" name="H1" value="{{ record[5] }}"/>
+
+        <button type="submit" class="add-course-btn">
+            <i class="bi bi-plus-circle-fill"></i>
+            Add New Course
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if courses_due %}
+
+<div class="table-wrapper">
+
+    <table class="dashboard-table">
+
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Course</th>
+                <th>Fee</th>
+                <th>Duration</th>
+                <th>Joining Date</th>
+                <th>Remark</th>
+                <th>Paid</th>
+                <th>Due</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for d in courses_due %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+
+                <td class="course-name">
+                    {{ d[2] }}
+                </td>
+
+                <td class="amount">
+                    ₹ {{ d[3] }}
+                </td>
+
+                <td>{{ d[4] }}</td>
+
+                <td>{{ d[5] }}</td>
+
+                <td>{{ d[6] }}</td>
+                <td>{{d[7]}}</td>
+                <td>{{d[8]}}</td>
+                <td>
+
+                    <div class="action-buttons">
+
+                        <form method="post" action="fee_deposit">
+
+                            <input type="hidden" name="H1" value="{{ record[5] }}"/>
+                            <input type="hidden" name="H2" value="{{ d[2] }}"/>
+                            <input type="hidden" name="H3" value="{{ d[0] }}"/>
+
+                            <button type="submit" class="pay-btn">
+                                <i class="bi bi-currency-rupee"></i>
+                                Pay
+                            </button>
+
+                        </form>
+
+
+                        <form method="post" action="edit_course">
+
+                            <input type="hidden" name="H1" value="{{ record[5] }}"/>
+                            <input type="hidden" name="H2" value="{{ d[0] }}"/>
+
+                            <button type="submit" class="course-edit-btn">
+                                <i class="bi bi-pencil-fill"></i>
+                                Edit
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+          <div class="calc-wrap">
+  <h3 class="calc-title">📊 Accounting</h3>
+
+  <div class="calc-grid">
+    <div class="calc-card calc-total">
+      <p class="calc-label">Total Fee</p>
+      <p class="calc-value">₹ {{ amt[0] }}</p>
+    </div>
+
+    <div class="calc-card calc-paid">
+      <p class="calc-label">Paid Fee</p>
+      <p class="calc-value">₹ {{ amt[1] }}</p>
+    </div>
+
+    <div class="calc-card calc-due">
+      <p class="calc-label">Due Fee</p>
+      <p class="calc-value">₹ {{ amt[2] }}</p>
+    </div>
+  </div>
+</div>
+
+
+{% else %}
+
+<div class="empty-section">
+    <i class="bi bi-journal-x"></i>
+    <p>No courses found. Use Add New Course to register a course.</p>
+</div>
+
+{% endif %}
+
+
+<!-- TRANSACTION HISTORY -->
+<div class="section-heading">
+
+    <h2>
+        <i class="bi bi-receipt-cutoff"></i>
+        Transaction History
+    </h2>
+
+    <p>Student fee payment and deposit records</p>
+
+</div>
+
+
+{% if feedata %}
+
+<div class="table-wrapper">
+
+    <table class="dashboard-table">
+
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Student Email</th>
+                <th>Course</th>
+                <th>Course ID</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Deposit Date</th>
+                <th>Remark</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for d in feedata %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+
+                <td>{{ d[1] }}</td>
+
+                <td class="course-name">{{ d[2] }}</td>
+
+                <td>{{ d[3] }}</td>
+
+                <td class="amount">₹ {{ d[4] }}</td>
+
+                <td>{{ d[5] }}</td>
+
+                <td>{{ d[6] }}</td>
+
+                <td>{{ d[7] }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="empty-section">
+    <i class="bi bi-wallet2"></i>
+    <p>No transaction history available.</p>
+</div>
+
+{% endif %}
+
+
+<!-- FOOTER -->
+<div class="dashboard-footer">
+
+    © Bright Future Teaching Institute |
+    Student Management System
+
+</div>
+
+
+{% elif msg %}
+
+<div class="error-message">
+    <i class="bi bi-exclamation-circle-fill"></i>
+    {{ msg }}
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}
